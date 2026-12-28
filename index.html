@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ровно. Ремонт квартир и домов под ключ</title>
-<meta name="description" content="Механизированная штукатурка, сухая стяжка, сантехника, электрика и ремонт квартир и коттеджей под ключ. Услуги, цены, выполненные объекты и расчёт стоимости.">
+<title>Ровно. Внутренний ремонт под ключ</title>
+<meta name="description" content="Внутренний ремонт квартир, домов, коттеджей и офисов: штукатурка станцией, сухая стяжка, сантехника, электрика, плитка, полы, потолки и двери. Цены и расчёт стоимости.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,30 +18,51 @@
 <main id="top">
 <section class="hero">
   <div class="w intro">
-    <h1>Ремонт квартир и&nbsp;домов под&nbsp;ключ</h1>
+    <h1>Внутренний ремонт под&nbsp;ключ</h1>
     <div>
-      <p>Штукатурим машинным способом, делаем сухую стяжку, сантехнику и&nbsp;электрику. Можно заказать один вид работ или весь ремонт целиком.</p>
+      <p>Квартиры, дома, коттеджи и&nbsp;офисы. От&nbsp;штукатурки станцией и&nbsp;сухой стяжки до&nbsp;потолков и&nbsp;дверей.</p>
       <div class="acts"><a class="btn" href="#ceny">Рассчитать стоимость</a><a class="btn ghost" href="#obekty">Смотреть объекты</a></div>
     </div>
   </div>
   <div class="w"><div class="ba" id="ba">
-    <img src="assets/img/living4.jpg" alt="Готовая гостиная после ремонта">
-    <img class="raw" src="assets/img/living1.jpg" alt="Та же комната до ремонта: голые блоки и бетон">
+    <img src="assets/img/final.jpg" alt="Готовая гостиная после ремонта">
+    <img class="raw" src="assets/img/empty.jpg" alt="Та же комната до ремонта: голые блоки и бетон">
     <i></i><span>До: бетон и&nbsp;блоки</span><span>После: можно жить</span>
     <input id="bar" type="range" min="4" max="96" value="46" aria-label="Сравнить комнату до и после ремонта">
   </div></div>
 </section>
 
+
+<section class="film" id="build" aria-label="Как собирается ремонт">
+  <div class="pin">
+    <canvas width="1280" height="720" role="img" aria-label="Пустая комната шаг за шагом превращается в готовую гостиную"></canvas>
+    <div class="cap"><h2></h2><p></p></div>
+    <ol class="list"></ol>
+    <div class="line"><i></i></div>
+  </div>
+</section>
+
 <section class="w quick" aria-label="Коротко о главном">
-  <a href="#uslugi"><b>Что вы делаете?</b><span>Черновые и&nbsp;чистовые работы: от&nbsp;штукатурки до&nbsp;готового жилья.</span><u>Все услуги</u></a>
-  <a href="#ceny"><b>Сколько это стоит?</b><span>Под ключ от&nbsp;15&nbsp;800&nbsp;₽ за&nbsp;м². Свою сумму можно посчитать здесь.</span><u>Открыть калькулятор</u></a>
+  <a href="#uslugi"><b>Что вы делаете?</b><span>Всё внутри помещения: черновые работы, инженерию и&nbsp;чистовую отделку.</span><u>Все услуги</u></a>
+  <a href="#ceny"><b>Сколько это стоит?</b><span>Под ключ от&nbsp;11&nbsp;750&nbsp;₽ за&nbsp;м². Свою сумму можно посчитать здесь.</span><u>Открыть калькулятор</u></a>
   <a href="#etapy"><b>Сколько ждать?</b><span>Квартира 60&nbsp;м² занимает около трёх месяцев.</span><u>Этапы и&nbsp;сроки</u></a>
   <a href="#obekty"><b>Можно посмотреть работы?</b><span>Фото, площадь, срок и&nbsp;список работ по&nbsp;каждому объекту.</span><u>Готовые объекты</u></a>
 </section>
 
 <section class="w sec" id="uslugi">
-  <div class="head"><h2>Шесть работ, которые мы&nbsp;делаем сами</h2><p>Берёмся за&nbsp;любую отдельно. Если заказать несколько, бригады выходят друг за&nbsp;другом и&nbsp;объект не&nbsp;простаивает.</p></div>
+  <div class="head"><h2>Всё, что делаем внутри</h2><p>Берёмся за&nbsp;любую работу отдельно. Если заказать несколько, бригады выходят друг за&nbsp;другом и&nbsp;объект не&nbsp;простаивает.</p></div>
   <ul class="serv" id="serv"></ul>
+  <div class="fin"><div class="view" id="view"></div><div><h3>Полы, стены, потолки, двери</h3><ul id="fin"></ul></div></div>
+</section>
+
+
+<section class="film short" id="bath" aria-label="Как собирается ванная">
+  <div class="pin">
+    <canvas width="1280" height="720" role="img" aria-label="Плитка по одной ложится на стену, затем появляются ванна, тумба и зеркало"></canvas>
+    <div class="cap"><h2></h2><p></p></div>
+    <ol class="list"></ol>
+    <div class="line"><i></i></div>
+  </div>
 </section>
 
 <section class="w sec objs" id="obekty">
@@ -86,14 +107,14 @@
 </section>
 
 <section class="con" id="zayavka">
-  <figure><img src="assets/img/living3.jpg" alt="Комната после штукатурки и стяжки, стены проверяют лазерным уровнем" loading="lazy"></figure>
+  <figure><img src="assets/img/plaster.jpg" alt="Штукатурная станция в комнате" loading="lazy"></figure>
   <div>
     <h2>Приедем, измерим, посчитаем</h2>
     <p>Оставьте телефон. Перезвоним, уточним адрес и&nbsp;договоримся о&nbsp;времени замера.</p>
     <form id="form">
       <label>Имя<input name="name" autocomplete="name" required></label>
       <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
-      <label class="f">Что нужно сделать<select name="work"><option>Ремонт квартиры под ключ</option><option>Ремонт дома под ключ</option><option>Механизированная штукатурка</option><option>Сухая стяжка</option><option>Сантехника</option><option>Электрика</option></select></label>
+      <label class="f">Что нужно сделать<select name="work"><option>Ремонт квартиры под ключ</option><option>Ремонт дома под ключ</option><option>Механизированная штукатурка</option><option>Сухая стяжка</option><option>Чистовая отделка</option><option>Ремонт офиса</option><option>Сантехника</option><option>Электрика</option></select></label>
       <button class="btn f">Вызвать на замер</button>
     </form>
     <div class="ways"><a href="tel:+70005550147">+7 (000) 555-01-47</a><a href="#zayavka">Telegram</a><a href="#zayavka">MAX</a></div>
