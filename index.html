@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ровно. Ремонт квартир и домов под ключ</title>
+<meta name="description" content="Механизированная штукатурка, сухая стяжка, сантехника, электрика и ремонт квартир и коттеджей под ключ. Услуги, цены, выполненные объекты и расчёт стоимости.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="w">
+  <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#fff" d="M0 0h34v14H0z"/><path fill="#ff5a36" d="M0 18h34v16H0z"/></svg>Ровно</a>
+  <nav aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#obekty">Объекты</a><a href="#etapy">Этапы</a><a href="#ceny">Цены</a><a href="#voprosy">Вопросы</a></nav>
+  <a class="tel" href="tel:+70005550147">+7 (000) 555-01-47</a>
+  <a class="btn" href="#zayavka">Вызвать на замер</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w intro">
+    <h1>Ремонт квартир и&nbsp;домов под&nbsp;ключ</h1>
+    <div>
+      <p>Штукатурим машинным способом, делаем сухую стяжку, сантехнику и&nbsp;электрику. Можно заказать один вид работ или весь ремонт целиком.</p>
+      <div class="acts"><a class="btn" href="#ceny">Рассчитать стоимость</a><a class="btn ghost" href="#obekty">Смотреть объекты</a></div>
+    </div>
+  </div>
+  <div class="w"><div class="ba" id="ba">
+    <img src="assets/img/living4.jpg" alt="Готовая гостиная после ремонта">
+    <img class="raw" src="assets/img/living1.jpg" alt="Та же комната до ремонта: голые блоки и бетон">
+    <i></i><span>До: бетон и&nbsp;блоки</span><span>После: можно жить</span>
+    <input id="bar" type="range" min="4" max="96" value="46" aria-label="Сравнить комнату до и после ремонта">
+  </div></div>
+</section>
+
+<section class="w quick" aria-label="Коротко о главном">
+  <a href="#uslugi"><b>Что вы делаете?</b><span>Черновые и&nbsp;чистовые работы: от&nbsp;штукатурки до&nbsp;готового жилья.</span><u>Все услуги</u></a>
+  <a href="#ceny"><b>Сколько это стоит?</b><span>Под ключ от&nbsp;15&nbsp;800&nbsp;₽ за&nbsp;м². Свою сумму можно посчитать здесь.</span><u>Открыть калькулятор</u></a>
+  <a href="#etapy"><b>Сколько ждать?</b><span>Квартира 60&nbsp;м² занимает около трёх месяцев.</span><u>Этапы и&nbsp;сроки</u></a>
+  <a href="#obekty"><b>Можно посмотреть работы?</b><span>Фото, площадь, срок и&nbsp;список работ по&nbsp;каждому объекту.</span><u>Готовые объекты</u></a>
+</section>
+
+<section class="w sec" id="uslugi">
+  <div class="head"><h2>Шесть работ, которые мы&nbsp;делаем сами</h2><p>Берёмся за&nbsp;любую отдельно. Если заказать несколько, бригады выходят друг за&nbsp;другом и&nbsp;объект не&nbsp;простаивает.</p></div>
+  <ul class="serv" id="serv"></ul>
+</section>
+
+<section class="w sec objs" id="obekty">
+  <div class="head"><h2>Объекты, которые мы&nbsp;сдали</h2><p>Выберите похожий на&nbsp;свой и&nbsp;посмотрите, что входило в&nbsp;работу и&nbsp;сколько она заняла.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Тип объекта"></div>
+  <ul class="obj" id="obj"></ul>
+</section>
+
+<section class="sec" id="etapy" style="padding-inline:0">
+  <div class="w head"><h2>Одна комната на&nbsp;четырёх этапах</h2><p>Так меняется гостиная 40&nbsp;м². После каждого этапа вы принимаете работу и&nbsp;только потом оплачиваете её.</p></div>
+  <ol class="steps" id="steps" style="list-style:none;margin:0;padding:0"></ol>
+</section>
+
+<section class="w sec calc" id="ceny">
+  <div class="head"><h2>Посчитайте свой ремонт</h2><p>Укажите площадь и&nbsp;отметьте нужные работы. Цены указаны за&nbsp;работу, без&nbsp;материалов.</p></div>
+  <div class="cg">
+    <div>
+      <div class="ar"><label for="area">Площадь по&nbsp;полу</label><output class="num" id="areaOut" for="area">60 м²</output></div>
+      <input class="r" id="area" type="range" min="20" max="250" step="5" value="60">
+      <div id="rows"></div>
+    </div>
+    <div class="sum">
+      <h3>Примерная стоимость</h3>
+      <div class="num" id="total" aria-live="polite"></div>
+      <dl><div><dt>За 1&nbsp;м² пола</dt><dd id="per"></dd></div><div><dt>Срок работ</dt><dd id="term"></dd></div><div><dt>Стены под&nbsp;штукатурку</dt><dd id="wall"></dd></div></dl>
+      <p>Точную сумму назовём после замера: проверим стены лазером и&nbsp;посчитаем точки электрики и&nbsp;воды.</p>
+      <a class="btn" href="#zayavka">Вызвать на замер</a>
+    </div>
+  </div>
+</section>
+
+<section class="w sec faq" id="voprosy">
+  <aside><h2>О чём спрашивают по&nbsp;телефону</h2><p>Не нашли свой вопрос? Напишите в&nbsp;Telegram, ответим в&nbsp;рабочее время.</p><a class="btn dark" href="#zayavka">Задать вопрос</a></aside>
+  <div>
+    <details open><summary>Можно заказать только штукатурку или только стяжку?</summary><p>Да. Каждую работу можно заказать отдельно. Приедем на&nbsp;замер, посчитаем объём и&nbsp;назовём дату, когда бригада и&nbsp;станция свободны.</p></details>
+    <details><summary>Чем машинная штукатурка лучше ручной?</summary><p>Станция замешивает раствор одинаково на&nbsp;весь объём и&nbsp;подаёт его сразу на&nbsp;стену. Работа идёт быстрее, а&nbsp;слой получается однородным. Под обои и&nbsp;покраску остаётся финишная шпаклёвка.</p></details>
+    <details><summary>Когда можно ходить по&nbsp;сухой стяжке?</summary><p>В&nbsp;ней нет мокрого раствора, поэтому ждать высыхания не&nbsp;нужно. После укладки и&nbsp;скрепления листов можно переходить к&nbsp;напольному покрытию.</p></details>
+    <details><summary>Кто покупает материалы?</summary><p>Как вам удобнее: купим и&nbsp;привезём сами с&nbsp;чеками или дадим точный список, если хотите закупать самостоятельно.</p></details>
+    <details><summary>Можно приехать и&nbsp;посмотреть вашу работу вживую?</summary><p>Да, договоримся о&nbsp;показе на&nbsp;объекте, который сейчас в&nbsp;работе. Там видно стены, стяжку и&nbsp;разводку до&nbsp;чистовой отделки.</p></details>
+    <details><summary>Как проходит оплата?</summary><p>По этапам, после приёмки. Состав работ, цены и&nbsp;сроки заранее записываем в&nbsp;договор и&nbsp;смету.</p></details>
+  </div>
+</section>
+
+<section class="con" id="zayavka">
+  <figure><img src="assets/img/living3.jpg" alt="Комната после штукатурки и стяжки, стены проверяют лазерным уровнем" loading="lazy"></figure>
+  <div>
+    <h2>Приедем, измерим, посчитаем</h2>
+    <p>Оставьте телефон. Перезвоним, уточним адрес и&nbsp;договоримся о&nbsp;времени замера.</p>
+    <form id="form">
+      <label>Имя<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+      <label class="f">Что нужно сделать<select name="work"><option>Ремонт квартиры под ключ</option><option>Ремонт дома под ключ</option><option>Механизированная штукатурка</option><option>Сухая стяжка</option><option>Сантехника</option><option>Электрика</option></select></label>
+      <button class="btn f">Вызвать на замер</button>
+    </form>
+    <div class="ways"><a href="tel:+70005550147">+7 (000) 555-01-47</a><a href="#zayavka">Telegram</a><a href="#zayavka">MAX</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="w"><span class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#fff" d="M0 0h34v14H0z"/><path fill="#ff5a36" d="M0 18h34v16H0z"/></svg>Ровно</span><span>Ежедневно с 9:00 до 20:00</span><p>Макет. Название, телефон, цены, сроки и объекты приведены для примера.</p></footer>
+<div class="bar"><a class="btn ghost" href="tel:+70005550147">Позвонить</a><a class="btn" href="#ceny">Рассчитать</a></div>
+<script src="app.js"></script>
+</body>
+</html>
