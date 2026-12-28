@@ -11,8 +11,8 @@
 <header class="w">
   <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#fff" d="M0 0h34v14H0z"/><path fill="#ff5a36" d="M0 18h34v16H0z"/></svg>Ровно</a>
   <nav aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#obekty">Объекты</a><a href="#etapy">Этапы</a><a href="#ceny">Цены</a><a href="#voprosy">Вопросы</a></nav>
-  <a class="tel" href="tel:+70005550147">+7 (000) 555-01-47</a>
-  <a class="btn" href="#zayavka">Вызвать на замер</a>
+  <a class="tel" data-i="phone" href="tel:+70005550147">+7 (000) 555-01-47</a>
+  <a class="btn" data-go href="#zayavka">Вызвать на замер</a>
 </header>
 
 <main id="top">
@@ -21,7 +21,7 @@
     <h1>Внутренний ремонт под&nbsp;ключ</h1>
     <div>
       <p>Квартиры, дома, коттеджи и&nbsp;офисы. От&nbsp;штукатурки станцией и&nbsp;сухой стяжки до&nbsp;потолков и&nbsp;дверей.</p>
-      <div class="acts"><a class="btn" href="#ceny">Рассчитать стоимость</a><a class="btn ghost" href="#obekty">Смотреть объекты</a></div>
+      <div class="acts"><a class="btn" data-go href="#ceny">Рассчитать стоимость</a><a class="btn ghost" href="#obekty">Смотреть объекты</a></div>
     </div>
   </div>
   <div class="w"><div class="ba" id="ba">
@@ -43,10 +43,10 @@
 </section>
 
 <section class="w quick" aria-label="Коротко о главном">
-  <a href="#uslugi"><b>Что вы делаете?</b><span>Всё внутри помещения: черновые работы, инженерию и&nbsp;чистовую отделку.</span><u>Все услуги</u></a>
-  <a href="#ceny"><b>Сколько это стоит?</b><span>Под ключ от&nbsp;11&nbsp;750&nbsp;₽ за&nbsp;м². Свою сумму можно посчитать здесь.</span><u>Открыть калькулятор</u></a>
-  <a href="#etapy"><b>Сколько ждать?</b><span>Квартира 60&nbsp;м² занимает около трёх месяцев.</span><u>Этапы и&nbsp;сроки</u></a>
-  <a href="#obekty"><b>Можно посмотреть работы?</b><span>Фото, площадь, срок и&nbsp;список работ по&nbsp;каждому объекту.</span><u>Готовые объекты</u></a>
+  <a href="#uslugi"><b data-i="work">Что вы делаете?</b><span>Всё внутри помещения: черновые работы, инженерию и&nbsp;чистовую отделку.</span><u>Все услуги</u></a>
+  <a href="#ceny"><b data-i="price">Сколько это стоит?</b><span>Под ключ от&nbsp;11&nbsp;750&nbsp;₽ за&nbsp;м². Свою сумму можно посчитать здесь.</span><u>Открыть калькулятор</u></a>
+  <a href="#etapy"><b data-i="time">Сколько ждать?</b><span>Квартира 60&nbsp;м² занимает около трёх месяцев.</span><u>Этапы и&nbsp;сроки</u></a>
+  <a href="#obekty"><b data-i="look">Можно посмотреть работы?</b><span>Фото, площадь, срок и&nbsp;список работ по&nbsp;каждому объекту.</span><u>Готовые объекты</u></a>
 </section>
 
 <section class="w sec" id="uslugi">
@@ -89,13 +89,13 @@
       <div class="num" id="total" aria-live="polite"></div>
       <dl><div><dt>За 1&nbsp;м² пола</dt><dd id="per"></dd></div><div><dt>Срок работ</dt><dd id="term"></dd></div><div><dt>Стены под&nbsp;штукатурку</dt><dd id="wall"></dd></div></dl>
       <p>Точную сумму назовём после замера: проверим стены лазером и&nbsp;посчитаем точки электрики и&nbsp;воды.</p>
-      <a class="btn" href="#zayavka">Вызвать на замер</a>
+      <a class="btn" data-go href="#zayavka">Вызвать на замер</a>
     </div>
   </div>
 </section>
 
 <section class="w sec faq" id="voprosy">
-  <aside><h2>О чём спрашивают по&nbsp;телефону</h2><p>Не нашли свой вопрос? Напишите в&nbsp;Telegram, ответим в&nbsp;рабочее время.</p><a class="btn dark" href="#zayavka">Задать вопрос</a></aside>
+  <aside><h2>О чём спрашивают по&nbsp;телефону</h2><p>Не нашли свой вопрос? Напишите в&nbsp;Telegram, ответим в&nbsp;рабочее время.</p><a class="btn dark" data-i="chat" href="#zayavka">Задать вопрос</a></aside>
   <div>
     <details open><summary>Можно заказать только штукатурку или только стяжку?</summary><p>Да. Каждую работу можно заказать отдельно. Приедем на&nbsp;замер, посчитаем объём и&nbsp;назовём дату, когда бригада и&nbsp;станция свободны.</p></details>
     <details><summary>Чем машинная штукатурка лучше ручной?</summary><p>Станция замешивает раствор одинаково на&nbsp;весь объём и&nbsp;подаёт его сразу на&nbsp;стену. Работа идёт быстрее, а&nbsp;слой получается однородным. Под обои и&nbsp;покраску остаётся финишная шпаклёвка.</p></details>
@@ -115,15 +115,20 @@
       <label>Имя<input name="name" autocomplete="name" required></label>
       <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
       <label class="f">Что нужно сделать<select name="work"><option>Ремонт квартиры под ключ</option><option>Ремонт дома под ключ</option><option>Механизированная штукатурка</option><option>Сухая стяжка</option><option>Чистовая отделка</option><option>Ремонт офиса</option><option>Сантехника</option><option>Электрика</option></select></label>
-      <button class="btn f">Вызвать на замер</button>
+      <button class="btn f" data-go>Вызвать на замер</button>
     </form>
-    <div class="ways"><a href="tel:+70005550147">+7 (000) 555-01-47</a><a href="#zayavka">Telegram</a><a href="#zayavka">MAX</a></div>
+    <div class="ways"><a data-i="phone" href="tel:+70005550147">+7 (000) 555-01-47</a><a data-i="telegram" href="#zayavka">Telegram</a><a data-i="chat" href="#zayavka">MAX</a></div>
   </div>
 </section>
 </main>
 
 <footer class="w"><span class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#fff" d="M0 0h34v14H0z"/><path fill="#ff5a36" d="M0 18h34v16H0z"/></svg>Ровно</span><span>Ежедневно с 9:00 до 20:00</span><p>Макет. Название, телефон, цены, сроки и объекты приведены для примера.</p></footer>
-<div class="bar"><a class="btn ghost" href="tel:+70005550147">Позвонить</a><a class="btn" href="#ceny">Рассчитать</a></div>
+<div class="bar"><a class="btn ghost" data-i="phone" href="tel:+70005550147">Позвонить</a><a class="btn" href="#ceny">Рассчитать</a></div>
+<dialog id="viewer" aria-label="Фотографии объекта">
+  <div class="big"><img src="data:," alt=""><button type="button" class="prev" aria-label="Предыдущее фото" data-i="arrow"></button><button type="button" class="next" aria-label="Следующее фото" data-i="arrow"></button><span class="name"></span></div>
+  <div class="side"><button type="button" class="x" aria-label="Закрыть" data-i="close"></button><div class="info"></div><div class="th"></div></div>
+</dialog>
+<script src="objects.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

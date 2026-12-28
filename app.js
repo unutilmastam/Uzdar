@@ -6,6 +6,37 @@ const tie = s => s.replace(/(^|[\s(])([а-яё]{1,2}) /gi, '$1$2\u00a0');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IMG = 'assets/img/';
 
+// one icon family: 28px grid, 1.7 line, a single accent part (class "a")
+const ICONS = {
+  plaster: '<path d="M4 5h20l-6 8h-8z"/><path d="M11 13v5h6v-5"/><path class="a" d="M14 18v3c0 3-7 1-7 5"/><path d="M20 22h4"/>',
+  screed: '<path d="M4 10l10-5 10 5-10 5z"/><path class="a" d="M4 15l10 5 10-5"/><path d="M4 20l10 5 10-5"/>',
+  plumb: '<path d="M4 9h11a5 5 0 0 1 5 5v2"/><path d="M4 14h11v2"/><path d="M14 16h7M10 9V5M7 5h6"/><path class="a" d="M17.500 20c1.700 2 2.300 2.900 2.300 3.900a2.300 2.300 0 0 1-4.600 0c0-1 .6-1.900 2.300-3.900z"/>',
+  electro: '<rect x="4" y="4" width="20" height="20" rx="3"/><path class="a" d="M15 8l-5 7h4l-1 5 5-7h-4z"/>',
+  heat: '<path d="M4 23h20"/><path d="M4 19h20"/><path class="a" d="M8 15c-2-3 2-4 0-8M14 15c-2-3 2-4 0-8M20 15c-2-3 2-4 0-8"/>',
+  putty: '<path d="M5 14h18l-3 9H8z"/><path d="M12 14V5h4v9"/><path class="a" d="M10 18.500h8"/>',
+  paint: '<rect x="4" y="4" width="17" height="7" rx="1.500"/><path d="M21 7.500h3V14H14v3"/><path class="a" d="M12 17h4v7h-4z"/>',
+  wallpaper: '<path d="M8 5h15v18H8"/><path d="M8 5a3 3 0 0 0 0 6v12"/><path class="a" d="M13 9v10M18 9v10"/>',
+  tile: '<path d="M4 4h9v9H4zM15 4h9v9h-9zM4 15h9v9H4z"/><path class="a" d="M17 17l6-1 1 6-6 1z"/>',
+  laminate: '<path d="M4 6h20M4 12h20M4 18h20M4 24h20"/><path d="M11 6v6M18 12v6M9 18v6"/><path class="a" d="M17 6v6"/>',
+  vinyl: '<path d="M14 4l9 4v6c0 5-4 8.500-9 10-5-1.500-9-5-9-10V8z"/><path class="a" d="M14 10c2.500 3 3.500 4.300 3.500 5.800a3.500 3.500 0 0 1-7 0c0-1.500 1-2.800 3.500-5.800z"/>',
+  ceiling: '<path d="M3 5h22"/><path d="M5 5c3 4 15 4 18 0"/><path class="a" d="M10 13h8l3 10H7z"/><path d="M12 13v-2h4v2"/>',
+  door: '<path d="M7 24V4h14v20"/><path d="M4 24h20"/><path class="a" d="M17 13v3"/>',
+  phone: '<path d="M9 4l3 6-3 2c1 3 4 6 7 7l2-3 6 3c0 3-2 5-5 5C11 23 5 17 4 9c0-3 2-5 5-5z"/>',
+  telegram: '<path d="M4 13l20-8-4 19-6-5-3 4v-6z"/><path class="a" d="M11 17l9-8"/>',
+  chat: '<path d="M4 6h20v14H13l-5 4v-4H4z"/><path class="a" d="M9 11h10M9 15h6"/>',
+  area: '<path d="M5 5h18v18H5z"/><path class="a" d="M10 18l8-8M13 10h5v5"/>',
+  time: '<circle cx="14" cy="14" r="10"/><path class="a" d="M14 8v6l4 3"/>',
+  price: '<path d="M10 24V5h6a5 5 0 0 1 0 10H7"/><path class="a" d="M7 19h9"/>',
+  work: '<path d="M4 24V12l10-8 10 8v12z"/><path class="a" d="M10 17l3 3 6-6"/>',
+  look: '<path d="M3 14c5-9 17-9 22 0-5 9-17 9-22 0z"/><circle class="a" cx="14" cy="14" r="3.500"/>',
+  photo: '<path d="M4 8h5l2-3h6l2 3h5v15H4z"/><circle class="a" cx="14" cy="15" r="4"/>',
+  arrow: '<path d="M5 14h18M16 7l7 7-7 7"/>',
+  close: '<path d="M6 6l16 16M22 6L6 22"/>',
+};
+const ico = n => `<svg class="ico" viewBox="0 0 28 28" aria-hidden="true">${ICONS[n]}</svg>`;
+document.querySelectorAll('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', ico(e.dataset.i)));
+document.querySelectorAll('[data-go]').forEach(e => e.insertAdjacentHTML('beforeend', ico('arrow')));
+
 const services = [
   ['plaster', 1, 'Механизированная штукатурка', 'от 650 ₽/м²', 'Станция подаёт раствор под давлением, стены выводим по маякам.', '65% 50%'],
   ['screed', 0, 'Сухая стяжка', 'от 950 ₽/м²', 'Керамзитовая засыпка и гипсоволокнистые листы. Без воды и долгой сушки.', '60% 50%'],
@@ -13,7 +44,7 @@ const services = [
   ['electro', 1, 'Электрика', 'от 1 900 ₽/м²', 'Проводка, розетки, освещение и сборка щита с подписанными автоматами.', '20% 40%'],
 ];
 $('serv').innerHTML = services.map(([i, big, t, p, d, pos]) =>
-  `<li class="${big ? 'big' : ''}"><figure class="rv"><img src="${IMG + i}.jpg" alt="${t}" style="object-position:${pos}" loading="lazy"></figure><div class="t"><h3>${tie(t)}</h3><span>${p}</span></div><p>${tie(d)}</p></li>`).join('');
+  `<li class="${big ? 'big' : ''}"><figure class="rv"><img src="${IMG + i}.jpg" alt="${t}" style="object-position:${pos}" loading="lazy"></figure><div class="t"><h3>${ico(i)}${tie(t)}</h3><span>${p}</span></div><p>${tie(d)}</p></li>`).join('');
 
 const finish = [
   ['heat', 'Тёплый пол', 'от 900 ₽/м²', '50% 100%'],
@@ -22,12 +53,12 @@ const finish = [
   ['wallpaper', 'Обои', 'от 400 ₽/м²', '100% 40%'],
   ['tile', 'Плитка', 'от 2 400 ₽/м²', '50% 50%'],
   ['laminate', 'Ламинат', 'от 550 ₽/м²', '50% 70%'],
-  ['kitchen', 'Кварцвинил', 'от 550 ₽/м²', '60% 100%'],
+  ['kitchen', 'Кварцвинил', 'от 550 ₽/м²', '60% 100%', 'vinyl'],
   ['ceiling', 'Натяжные потолки', 'от 900 ₽/м²', '50% 0%'],
   ['door', 'Установка дверей', 'от 6 000 ₽', '100% 50%'],
 ];
 $('view').innerHTML = finish.map(([i, t, , pos], n) => `<img src="${IMG + i}.jpg" alt="${t}" style="object-position:${pos}" class="${n === 4 ? 'on' : ''}" loading="lazy">`).join('');
-$('fin').innerHTML = finish.map(([, t, p], n) => `<li><button type="button" aria-pressed="${n === 4}"><span>${t}</span><b>${p}</b></button></li>`).join('');
+$('fin').innerHTML = finish.map(([i, t, p, , ic], n) => `<li><button type="button" aria-pressed="${n === 4}">${ico(ic || i)}<span>${t}</span><b>${p}</b></button></li>`).join('');
 const pick = e => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -38,18 +69,13 @@ const pick = e => {
 };
 for (const ev of ['pointerover', 'click', 'focusin']) $('fin').addEventListener(ev, pick);
 
-const objects = [
-  ['living_b', 'Квартиры', 'Квартира с гостиной 40 м²', 'Приняли в бетоне. Сделали стены, полы, всю инженерию, реечную панель с подсветкой и встроенный стеллаж.', '86 м²', '4 месяца', 'Под ключ'],
-  ['office', 'Офисы', 'Переговорная в офисе', 'Электрика под технику, реечная стена, линейный свет, покраска и пол.', '48 м²', '6 недель', 'Под ключ'],
-  ['house_b', 'Дома и коттеджи', 'Дом с двусветной гостиной', 'Все внутренние работы на двух этажах: штукатурка, тёплый пол, отделка.', '180 м²', '7 месяцев', 'Под ключ'],
-  ['kitchen', 'Квартиры', 'Кухня с каменным островом', 'Перенесли розетки и воду к острову, выровняли пол и стены.', '24 м²', '7 недель', 'Под ключ'],
-  ['house', 'Дома и коттеджи', 'Коттедж для семьи', 'Приняли пустую коробку, сдали дом с готовой отделкой и светом.', '150 м²', '6 месяцев', 'Под ключ'],
-];
+const objects = window.OBJECTS;
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const facts = o => `<dl><div><dt>Площадь</dt><dd>${esc(o.area)}</dd></div><div><dt>Срок</dt><dd>${esc(o.time)}</dd></div><div><dt>Работы</dt><dd>${esc(o.scope)}</dd></div></dl>`;
 const draw = f => {
-  const list = objects.filter(o => f === 'Все' || o[1] === f);
-  $('obj').innerHTML = list.map(([i, , t, d, a, s, w], n) =>
-    `<li class="${n || (f !== 'Все' && list.length % 2 === 0) ? '' : 'first'}"><figure class="rv"><img src="${IMG + i}.jpg" alt="${t}"></figure><div class="c"><h3>${tie(t)}</h3><p>${tie(d)}</p><dl><div><dt>Площадь</dt><dd>${a}</dd></div><div><dt>Срок</dt><dd>${s}</dd></div><div><dt>Работы</dt><dd>${w}</dd></div></dl></div></li>`).join('');
-  $('chips').innerHTML = ['Все', ...new Set(objects.map(o => o[1]))].map(c => `<button type="button" aria-pressed="${c === f}">${c}</button>`).join('');
+  const list = objects.filter(o => f === 'Все' || o.type === f);
+  $('obj').innerHTML = list.map((o, n) => `<li class="${n || list.length % 2 === 0 ? '' : 'first'}"><button type="button" class="open" data-n="${objects.indexOf(o)}" aria-label="Открыть фото: ${esc(o.title)}"></button><figure class="rv"><img src="${IMG + esc(o.photos[0][0])}" alt="${esc(o.title)}"><span class="cnt">${ico('photo')}${o.photos.length}</span></figure><div class="c"><h3>${tie(esc(o.title))}</h3><p>${tie(esc(o.text))}</p>${facts(o)}</div></li>`).join('');
+  $('chips').innerHTML = ['Все', ...new Set(objects.map(o => o.type))].map(c => `<button type="button" aria-pressed="${c === f}">${esc(c)}</button>`).join('');
 };
 draw('Все');
 $('chips').addEventListener('click', e => {
@@ -59,6 +85,37 @@ $('chips').addEventListener('click', e => {
   draw(b.textContent);
   $('chips').children[i].focus();
 });
+
+// photo viewer for one object
+{
+  const dlg = $('viewer');
+  let o, at = 0;
+  const go = i => {
+    at = (i + o.photos.length) % o.photos.length;
+    const im = dlg.querySelector('.big img');
+    im.src = IMG + o.photos[at][0]; im.alt = o.photos[at][1];
+    if (!still) im.animate([{ opacity: .2, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' });
+    dlg.querySelector('.name').textContent = `${o.photos[at][1]}, ${at + 1} из ${o.photos.length}`;
+    [...dlg.querySelectorAll('.th button')].forEach((b, n) => b.setAttribute('aria-current', n === at));
+  };
+  $('obj').addEventListener('click', e => {
+    const b = e.target.closest('.open');
+    if (!b) return;
+    o = objects[b.dataset.n];
+    dlg.querySelector('.info').innerHTML = `<h3>${tie(esc(o.title))}</h3><p>${tie(esc(o.text))}</p>${facts(o)}`;
+    dlg.querySelector('.th').innerHTML = o.photos.map(([s, t]) => `<button type="button" aria-label="${esc(t)}"><img src="${IMG + esc(s)}" alt=""></button>`).join('');
+    go(0); dlg.showModal();
+  });
+  dlg.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (e.target === dlg || b?.matches('.x')) dlg.close();
+    else if (b?.matches('.prev')) go(at - 1);
+    else if (b?.matches('.next')) go(at + 1);
+    else if (b) go([...b.parentNode.children].indexOf(b));
+    else if (e.target.closest('.info a')) dlg.close();
+  });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(at - 1); if (e.key === 'ArrowRight') go(at + 1); });
+}
 
 $('steps').innerHTML = [
   ['1–3 дня', 'Замер и смета', 'Проверяем стены и пол лазером, согласуем план и цену.', 'empty'],
@@ -84,7 +141,7 @@ $('bar').addEventListener('input', e => { touched = true; wipe(+e.target.value);
 
 // calculator: [name, unit, rate, units per m² of floor, m² of floor per day]
 const WALL = 2.7;
-const works = [
+const works = [ // same order as WI
   ['Механизированная штукатурка', 'м² стен', 650, WALL, 15],
   ['Сухая стяжка', 'м² пола', 950, 1, 30],
   ['Электрика', 'м² пола', 1900, 1, 5],
@@ -97,7 +154,8 @@ const works = [
   ['Натяжной потолок', 'м²', 900, 1, 30],
   ['Установка дверей', 'шт.', 6000, 1 / 15, 30],
 ];
-$('rows').innerHTML = works.map((w, i) => `<label class="row"><input type="checkbox" id="w${i}" checked><span>${w[0]}<small id="q${i}"></small></span><b id="s${i}"></b></label>`).join('');
+const WI = ['plaster', 'screed', 'electro', 'plumb', 'heat', 'putty', 'paint', 'tile', 'laminate', 'ceiling', 'door'];
+$('rows').innerHTML = works.map((w, i) => `<label class="row"><input type="checkbox" id="w${i}" checked>${ico(WI[i])}<span>${w[0]}<small id="q${i}"></small></span><b id="s${i}"></b></label>`).join('');
 let shown = 0, tick = 0;
 const count = to => {
   cancelAnimationFrame(tick);
