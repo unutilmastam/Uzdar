@@ -67,7 +67,7 @@
   });
 
   // ---- windows: one closing behaviour for all of them
-  const shut = d => { if (calm || !d.open) return d.close(); d.classList.add('bye'); setTimeout(() => { d.classList.remove('bye'); d.close(); }, 240); };
+  const shut = (d, then = () => {}) => { if (calm || !d.open) { d.close(); return then(); } d.classList.add('bye'); setTimeout(() => { d.classList.remove('bye'); d.close(); then(); }, 240); };
   document.querySelectorAll('dialog').forEach(d => {
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) shut(d); });
     d.addEventListener('cancel', e => { e.preventDefault(); shut(d); });
@@ -83,8 +83,8 @@
   });
   $('work').addEventListener('click', e => {
     const o = e.target.closest('[data-order]'), c = e.target.closest('[data-only]');
-    if (o) { shut($('work')); ask(o.dataset.order); }
-    if (c) { calcWorks.forEach(w => { $('w-' + w.id).checked = w.id === c.dataset.only; }); count(); shut($('work')); $('ceny').scrollIntoView(); }
+    if (o) shut($('work'), () => ask(o.dataset.order));
+    if (c) { calcWorks.forEach(w => { $('w-' + w.id).checked = w.id === c.dataset.only; }); count(); shut($('work'), () => { document.activeElement?.blur(); $('ceny').scrollIntoView(); }); }
   });
 
   // ---- objects
@@ -213,7 +213,7 @@
   const solid = () => head.classList.toggle('solid', scrollY > innerHeight * .7);
   addEventListener('scroll', solid, { passive: true }); solid();
   $('menuBtn').addEventListener('click', () => $('menu').showModal());
-  $('menu').addEventListener('click', e => { if (e.target.closest('a')) $('menu').close(); });
+  $('menu').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; $('menu').close(); if (a.hash) { e.preventDefault(); document.activeElement?.blur(); document.querySelector(a.hash)?.scrollIntoView(); } });
 
   // ---- films
   hero();
