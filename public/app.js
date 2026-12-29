@@ -9,6 +9,7 @@
   }
   const S = C.show, on = a => a.filter(x => x.on);
   const cats = on(C.cats), works = on(C.works).filter(w => cats.some(c => c.id === w.cat));
+  const red = document.body.classList.contains('red');
   const small = u => u.startsWith('м²') ? '₽/м²' : '₽';
   const priced = w => S.prices && w.priceOn && w.price > 0, timed = w => S.times && w.timeOn && w.speed > 0;
   const price = w => `от ${nf(w.price)} ${small(w.unit)}`;
@@ -17,10 +18,12 @@
   // ---- texts and contacts
   const site = C.site, tel = 'tel:' + site.phone.replace(/[^\d+]/g, '');
   document.title = `${site.name}. ${site.title}`;
-  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tie(site[e.dataset.t]); });
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tie(site[e.dataset.t]); if (!site[e.dataset.t]) e.closest('.adr')?.remove(); });
   document.querySelectorAll('[data-h]').forEach(e => { const [k, f] = e.dataset.h.split('.'); if (C.heads?.[k]) e.textContent = tie(C.heads[k][f]); });
   if (C.compare) for (const k of ['before', 'after']) if (C.compare[k]) $(k).src = C.compare[k];
   document.querySelectorAll('[data-tel]').forEach(a => { a.href = tel; const s = a.querySelector('span'); if (s) s.textContent = site.phone; });
+  const word = /^(.*\S)(\s\S+|[A-ZА-ЯЁ][^A-ZА-ЯЁ\s]+)$/.exec(site.name); // BuildPro, Дом Мастер: the second part is coloured
+  document.querySelectorAll('[data-brand]').forEach(e => { e.innerHTML = word ? `${esc(word[1])}<em>${esc(word[2])}</em>` : esc(site.name); e.style.setProperty('--fit', Math.min(1, 9 / site.name.length)); });
   const tg = site.telegram.trim().replace(/^@|^https?:\/\/t\.me\//, ''), mx = site.max.trim();
   $('ways').innerHTML = `<a href="${esc(tel)}">${ico('phone')}<span>${esc(site.phone)}</span></a>` +
     (tg ? `<a href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">${ico('telegram')}<span>Telegram</span></a>` : '') +
@@ -46,8 +49,14 @@
   if ($('quick')) $('quick').innerHTML = quick.map(([i, q, a, id, l]) => `<a href="#${id}">${ico(i)}<b>${q}</b><span>${tie(esc(a))}</span><u>${l}</u></a>`).join('');
 
   // ---- services
+  // red design: an object on a dark card, until the owner uploads a photo of their own
+  const CUTS = ['plaster', 'screed', 'plumb', 'electro', 'paint'];
+  const tile = (name, src, pos, tag) => `<li>${tag}<figure class="${src.includes('/cut-') ? 'cut' : ''}"><img src="${esc(src)}" alt="" style="object-position:${esc(pos)}" loading="lazy"></figure><div class="t"><h3>${tie(esc(name))}</h3><i>${ico('arrow')}</i></div></li>`;
+  const redCard = w => tile(w.name, CUTS.includes(w.id) && w.photo === `assets/img/${w.id}.jpg` ? `assets/img/cut-${w.id}.webp` : w.photo, w.pos, `<button type="button" class="open" data-w="${esc(w.id)}" aria-label="Подробнее: ${esc(w.name)}"></button>`);
+  const combo = red ? on(C.home.combo || []).filter(x => x.name && x.photo) : [];
   const card = w => `<li><button type="button" class="open" data-w="${esc(w.id)}" aria-label="Подробнее: ${esc(w.name)}"></button><figure class="rv"><img src="${esc(w.photo)}" alt="${esc(w.name)}" style="object-position:${esc(w.pos)}" loading="lazy"></figure><div class="t"><h3>${ico(w.icon)}${tie(esc(w.name))}</h3>${priced(w) ? `<span>${price(w)}</span>` : ''}</div><p>${tie(esc(w.text))}</p></li>`;
-  $('serv').innerHTML = works.filter(w => w.card && w.photo).map(card).join('');
+  $('serv').innerHTML = works.filter(w => w.card && w.photo).map(red ? redCard : card).join('') + combo.map(x => tile(x.name, x.photo, '50% 50%', `<button type="button" class="open" data-ask data-work="${esc(x.name)}" aria-label="Оставить заявку: ${esc(x.name)}"></button>`)).join('');
+  if (red) $('serv').style.setProperty('--n', [4, 7, 8].includes($('serv').children.length) ? 4 : 3);
   let shownCat = '';
   const list = id => { // works of one category
     shownCat = id;
@@ -75,13 +84,21 @@
     $('stats').innerHTML = st.map(x => `<li>${ico(x.icon)}<div><b>${esc(x.num)}</b><span>${tie(esc(x.text))}</span></div></li>`).join('');
     $('stats').hidden = !st.length;
     $('perks').innerHTML = H.perks.filter(x => x.text).map(x => `<li>${ico(x.icon)}<span>${tie(esc(x.text))}</span></li>`).join('');
+    $('perks').style.setProperty('--n', $('perks').children.length);
+    if (red) {
+      $('feats').innerHTML = [...$('perks').children].slice(0, 3).map(x => x.outerHTML).join('');
+      $('points').innerHTML = (H.about.points || []).filter(Boolean).map(t => `<li>${ico('check')}${tie(esc(t))}</li>`).join('');
+      document.querySelectorAll('[data-tg]').forEach(a => { if (tg) Object.assign(a, { href: 'https://t.me/' + encodeURIComponent(tg), target: '_blank', rel: 'noopener' }); else { a.dataset.ask = ''; a.querySelector('span').textContent = 'Оставить заявку'; } });
+      const me = $('hero'); if (!calm) me.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') me.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); });
+      document.addEventListener('click', e => { const b = e.target.closest('[data-slide]'); if (!b) return; const l = $(b.dataset.slide), step = l.children[0].offsetWidth + 18, end = l.scrollWidth - l.clientWidth, to = l.scrollLeft + step * b.dataset.dir; l.scrollTo({ left: to < -9 ? end : to > end + step * .6 ? 0 : to, behavior: calm ? 'auto' : 'smooth' }); });
+    }
     // points on the photo of the finished room; [work, left %, top %]
     const pts = [['ceiling', 31, 9], ['electro', 47, 26], ['paint', 19, 31], ['door', 88.5, 50], ['wallpaper', 80, 30], ['laminate', 72, 88], ['heat', 47, 91]].map(([id, x, y]) => [works.find(w => w.id === id), x, y]).filter(x => x[0]);
     $('dots').innerHTML = pts.map(([w, x, y], i) => `<button type="button" data-w="${esc(w.id)}" style="left:${x}%;top:${y}%;--d:${i * .35}s" class="${x > 62 ? 'lt' : ''}" aria-label="${esc(w.name)}"><i></i><span>${ico(w.icon)}<b>${esc(w.name)}</b>${priced(w) ? `<em>${price(w)}</em>` : ''}</span></button>`).join('');
     const rm = document.querySelector('.room'); rm.scrollLeft = (rm.scrollWidth - rm.clientWidth) * .55;
     const rv = on(C.reviews || []);
     if (!rv.length) { $('otzyvy').remove(); document.querySelectorAll('a[href="#otzyvy"]').forEach(a => a.remove()); }
-    else $('reviews').innerHTML = rv.map(r => `<li><p>${tie(esc(r.text))}</p><b>${esc(r.name)}</b><span>${esc(r.object)}</span></li>`).join('');
+    else $('reviews').innerHTML = rv.map(r => `<li>${red ? `<i>${esc(r.name.trim()[0] || '')}</i>` : ''}${r.stars > 0 ? `<div class="st" role="img" aria-label="Оценка ${Math.min(5, r.stars)} из 5">${ico('star').repeat(Math.min(5, r.stars))}</div>` : ''}<p>${tie(esc(r.text))}</p><b>${esc(r.name)}</b><span>${esc(r.object)}</span></li>`).join('');
   }
 
   // ---- windows: one closing behaviour for all of them
@@ -205,8 +222,8 @@
     $('askForm').hidden = false; $('askDone').hidden = true;
     $('ask').showModal();
   };
-  $('what').innerHTML = ['Ремонт под ключ', 'Ремонт офиса', ...works.map(w => w.name)].map(t => `<option>${esc(t)}</option>`).join('');
-  document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (b) { e.preventDefault(); ask('', b.dataset.ask === 'calc'); } });
+  $('what').innerHTML = ['Ремонт под ключ', 'Ремонт офиса', ...combo.map(x => x.name), ...works.map(w => w.name)].map(t => `<option>${esc(t)}</option>`).join('');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (b) { e.preventDefault(); ask(b.dataset.work || '', b.dataset.ask === 'calc'); } });
   document.querySelectorAll('input[type=tel]').forEach(i => i.addEventListener('input', () => {
     if (!i.value.startsWith('+') || i.value.startsWith('+7')) {
       let d = i.value.replace(/\D/g, ''); if (!d) return;

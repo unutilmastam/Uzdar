@@ -34,7 +34,7 @@ test('login, save, conflict', async () => {
 });
 test('design is chosen in the panel', async () => {
   const c = await (await fetch(base + '/api/content')).json();
-  for (const [t, mark] of [['light', 'class="gate"'], ['dark', 'dark.css']]) {
+  for (const [t, mark] of [['light', 'class="gate"'], ['dark', 'dark.css'], ['red', 'red.css']]) {
     c.theme = t; const r = await (await call('PUT', '/api/content', c, cookie)).json(); c.version = r.version;
     assert.ok((await (await fetch(base + '/')).text()).includes(mark), t);
   }

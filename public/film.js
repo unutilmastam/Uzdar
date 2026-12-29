@@ -95,7 +95,7 @@ const hero = () => {
     if (!dark) off.classList.remove('on');
   });
   const loop = now => {
-    if (inView(root, 0)) {
+    if (inView(root, 0) && cv.clientWidth) {
       const touch = matchMedia('(hover: none)').matches;
       const goal = dark && !p2 || calm ? MID : touch ? MID + MID * .75 * Math.sin(now / 5200) : aim;
       cur += (goal - cur) * (dark && !p2 ? .12 : .045);
@@ -103,7 +103,7 @@ const hero = () => {
       const f = Math.max(0, Math.min(N - 1, cur));
       p.draw(f); if (p2) p2.draw(f);
       root.style.setProperty('--sy', Math.min(1, scrollY / innerHeight));
-    } else { p.rest(); if (p2) p2.rest(); }
+    } else { p.rest(); if (p2) p2.rest(); if (!cv.clientWidth) off.classList.toggle('on', dark); }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

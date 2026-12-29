@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StroyMaster. Ремонт и отделка под ключ</title>
+<meta name="claude:search" content="Design mock-up of a Russian-language website for a renovation company, black with red. A master in a helmet stands in a living room that follows the pointer; a button turns its lights off and on. Services with prices, clickable points on a finished room, scroll-driven 3D renovation, cost calculator, project gallery, request form and an admin panel.">
+<meta name="description" content="Ремонт и отделка квартир, домов, коттеджей и офисов: штукатурка станцией, сухая стяжка, сантехника, электрика, плитка, полы, потолки и двери. Цены и расчёт стоимости.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dark.css" class="skin">
+<link rel="stylesheet" href="red.css" class="skin">
+</head>
+<body class="red">
+<div class="tag" id="tag" aria-hidden="true">Открыть</div>
+<header>
+  <a class="logo" href="#hero"><svg viewBox="0 0 64 50" aria-hidden="true"><path fill="currentColor" d="M32 1L1 26l4 5 6-4.500V49h13V34h16v15h13V26.500l6 4.500 4-5-11-9V6h-8v4.500z"/><path fill="#fff" d="M27 23h4v4h-4zm6 0h4v4h-4z"/></svg><span><span data-brand>BuildPro</span><small data-m="tagline"></small></span></a>
+  <nav aria-label="Разделы"><a href="#hero" data-i="home">Главная</a><a href="#uslugi">Услуги</a><a href="#obekty">Наши работы</a><a href="#ceny">Цены</a><a href="#onas">О нас</a><a href="#otzyvy">Отзывы</a><a href="#zayavka">Контакты</a></nav>
+  <a class="tel" data-tel href="#zayavka"><i data-i="phone"></i><b><span></span><small data-t="hours"></small></b></a>
+  <a class="btn" data-tel href="#zayavka">Позвонить<i data-i="phone"></i></a>
+  <button type="button" class="round" id="menuBtn" data-i="menu" aria-label="Открыть меню"></button>
+</header>
+
+<main>
+<section id="hero">
+  <canvas data-seq="room" data-n="21" aria-hidden="true"></canvas><canvas class="off" data-seq="dusk" aria-hidden="true"></canvas>
+  <div class="vil" aria-hidden="true"><img src="assets/img/villa.jpg" alt=""><img src="assets/img/villa-off.jpg" alt=""></div>
+  <div class="man" aria-hidden="true"><img src="assets/img/master.webp" alt=""><div><svg viewBox="0 0 64 50" aria-hidden="true"><path fill="currentColor" d="M32 1L1 26l4 5 6-4.500V49h13V34h16v15h13V26.500l6 4.500 4-5-11-9V6h-8v4.500z"/><path fill="#fff" d="M27 23h4v4h-4zm6 0h4v4h-4z"/></svg><b data-brand>BuildPro</b></div></div>
+  <div class="txt">
+    <p class="pill"><i data-i="check"></i><span data-m="pill"></span></p>
+    <h1><span data-m="title"></span> <em data-m="accent"></em></h1>
+    <p data-m="lead"></p>
+    <ul class="feats" id="feats"></ul>
+    <div class="acts"><button type="button" class="btn" data-ask data-go data-i="home">Получить консультацию</button><button type="button" class="btn glass" id="playBtn"><i data-i="play"></i>Смотреть видео</button><a class="btn mob" data-tel data-i="phone" data-go href="#zayavka">Позвонить сейчас</a><a class="btn glass mob" data-tg data-i="telegram" href="#zayavka"><span>Написать в Telegram</span></a></div>
+  </div>
+  <button type="button" class="glass" id="light" aria-pressed="true" data-i="bulb"><span>Выключить свет</span></button>
+</section>
+
+<section class="w team"><div><img src="assets/img/master.webp" alt="" loading="lazy"><h2 data-m="team.h"></h2><p data-m="team.p"></p><a class="round" href="#onas" data-i="arrow" aria-label="О компании"></a></div></section>
+
+<section class="w split2" id="uslugi">
+  <div class="lead"><p class="eb">Наши услуги</p><h2 data-h="services.h"></h2><p data-h="services.p"></p><a class="btn line3" href="#prices" data-go>Все услуги</a></div>
+  <ul class="serv" id="serv"></ul>
+</section>
+
+<section class="w split2" id="obekty">
+  <div class="lead"><p class="eb">Наши объекты</p><h2 data-h="objects.h"></h2><p data-h="objects.p"></p><div class="chips" id="chips" role="group" aria-label="Тип объекта"></div></div>
+  <div class="car"><ul class="obj" id="obj"></ul><button type="button" class="round prev" data-slide="obj" data-dir="-1" data-i="arrow" aria-label="Предыдущий объект"></button><button type="button" class="round" data-slide="obj" data-dir="1" data-i="arrow" aria-label="Следующий объект"></button></div>
+</section>
+
+<section class="w"><ul class="stats" id="stats"></ul></section>
+
+<section class="w why"><div class="lead"><p class="eb">Почему выбирают нас?</p><h2 data-h="perks.h"></h2></div><ul class="perks" id="perks"></ul></section>
+
+<section class="w" id="onas"><div class="onas"><img id="aboutPic" src="assets/img/living_b.jpg" alt="" loading="lazy">
+  <div><p class="eb">О нас</p><h2 data-m="about.h"></h2><p data-m="about.p"></p><ul id="points"></ul><a class="btn line3" href="#etapy" data-go>Узнать больше</a></div>
+  <img class="helm" src="assets/img/helmet.webp" alt="" loading="lazy"></div></section>
+
+<section class="w sec" id="room">
+  <div class="head"><h2 data-h="room.h"></h2><p data-h="room.p"></p></div>
+  <div class="room"><img src="assets/img/final.jpg" alt="Готовая гостиная с отметками работ" loading="lazy"><div id="dots"></div></div>
+</section>
+
+<section class="film" id="build" aria-label="Как собирается ремонт"><div class="pin">
+  <canvas role="img" aria-label="Пустая комната шаг за шагом превращается в готовую гостиную"></canvas>
+  <div class="cap"><h2></h2><p></p></div><ol class="list"></ol><div class="line"><i></i></div>
+</div></section>
+
+<section class="w sec" id="prices">
+  <div class="chips" id="cats" role="group" aria-label="Разделы работ"></div>
+  <div class="fin"><div class="view" id="view"></div><ul id="fin"></ul></div>
+</section>
+
+<section class="w sec calc" id="ceny">
+  <div class="head"><h2 data-h="calc.h"></h2><p data-h="calc.p"></p></div>
+  <div class="cg">
+    <div>
+      <div class="ar"><label for="area">Площадь по&nbsp;полу</label><output class="num" id="areaOut" for="area"></output></div>
+      <input class="r" id="area" type="range" min="20" max="250" step="5" value="60">
+      <div id="rows"></div>
+    </div>
+    <div class="sum">
+      <h3>Примерная стоимость</h3>
+      <div class="num" id="total" aria-live="polite"></div>
+      <div class="split" id="split" aria-hidden="true"></div>
+      <dl><div><dt>За 1&nbsp;м² пола</dt><dd id="per"></dd></div><div id="termRow"><dt>Срок работ</dt><dd id="term"></dd></div><div><dt>Выбрано работ</dt><dd id="num"></dd></div></dl>
+      <p id="calcNote"></p>
+      <button type="button" class="btn" data-ask="calc" data-go>Отправить расчёт мастеру</button>
+    </div>
+  </div>
+</section>
+
+<section class="film short" id="bath" aria-label="Как собирается ванная"><div class="pin">
+  <canvas role="img" aria-label="Плитка по одной ложится на стену, затем появляются ванна, тумба и зеркало"></canvas>
+  <div class="cap"><h2></h2><p></p></div><ol class="list"></ol><div class="line"><i></i></div>
+</div></section>
+
+<section id="sravnenie" class="w">
+  <div class="ba" id="ba">
+    <img id="after" src="assets/img/final.jpg" alt="Готовая гостиная после ремонта" loading="lazy">
+    <img class="raw" id="before" src="assets/img/empty.jpg" alt="Та же комната до ремонта" loading="lazy">
+    <i></i><h2>До и&nbsp;после</h2><span>До ремонта</span><span>После</span>
+    <input id="bar" type="range" min="2" max="98" value="48" aria-label="Сравнить комнату до и после ремонта">
+  </div>
+</section>
+
+<section class="sec" id="etapy">
+  <div class="w head"><h2 data-h="steps.h"></h2><p data-h="steps.p"></p></div>
+  <ol class="steps w" id="steps"></ol>
+</section>
+
+<section class="w sec" id="otzyvy">
+  <p class="eb">Отзывы клиентов</p><div class="head"><h2 data-h="reviews.h"></h2><p data-h="reviews.p"></p></div>
+  <div class="car"><ul class="revs" id="reviews"></ul><button type="button" class="round prev" data-slide="reviews" data-dir="-1" data-i="arrow" aria-label="Предыдущий отзыв"></button><button type="button" class="round" data-slide="reviews" data-dir="1" data-i="arrow" aria-label="Следующий отзыв"></button></div>
+</section>
+
+<section class="w sec faq" id="voprosy">
+  <aside><h2 data-h="faq.h"></h2><p data-h="faq.p"></p><button type="button" class="btn line3" data-ask data-i="chat">Задать вопрос</button></aside>
+  <div id="faq"></div>
+</section>
+
+<section class="help" id="zayavka">
+  <img src="assets/img/villa.jpg" alt="" loading="lazy"><svg class="roof" viewBox="0 0 400 220" aria-hidden="true"><path pathLength="1" d="M-20 236L196 34l214 200"/></svg>
+  <div class="q"><h2 data-h="help.h"></h2><p data-h="help.p"></p></div>
+  <div class="acts"><a class="btn" data-tg data-i="telegram" data-go href="#zayavka"><span>Написать в Telegram</span></a><button type="button" class="btn line2" data-ask>Вызвать на замер</button></div>
+  <div class="ct"><a class="tel" data-tel href="#zayavka"><i data-i="phone"></i><b><span></span><small data-t="hours"></small></b></a><p class="adr"><i data-i="pin"></i><span data-t="address"></span></p><div class="ways" id="ways"></div></div>
+</section>
+</main>
+
+<footer class="w"><b data-brand>BuildPro</b><p><span data-t="hours"></span><span data-t="note"></span></p></footer>
+<nav class="tabs" aria-label="Быстрые разделы"><a href="#hero" data-i="home">Главная</a><a href="#uslugi" data-i="grid">Услуги</a><a href="#obekty" data-i="photo">Проекты</a><a href="#ceny" data-i="calc">Расчёт</a><a href="#otzyvy" data-i="star">Отзывы</a><a href="#zayavka" data-i="phone">Контакты</a></nav>
+
+<dialog id="menu" class="full" aria-label="Меню"><button type="button" class="x round" data-i="close" aria-label="Закрыть"></button>
+  <nav><a href="#uslugi">Услуги</a><a href="#obekty">Наши работы</a><a href="#ceny">Цены</a><a href="#onas">О нас</a><a href="#etapy">Этапы</a><a href="#otzyvy">Отзывы</a><a href="#voprosy">Вопросы</a><a href="#zayavka">Контакты</a></nav>
+  <a class="tel" data-tel data-i="phone" href="#zayavka"><span></span></a></dialog>
+
+<dialog id="clip" class="clip" aria-label="Ремонт за 17 секунд"><button type="button" class="x round" data-i="close" aria-label="Закрыть"></button><canvas></canvas><div><h3></h3><button type="button" class="btn pause">Пауза</button></div><div class="line"><i></i></div></dialog>
+
+<dialog id="work" class="panel" aria-label="О работе"><button type="button" class="x round" data-i="close" aria-label="Закрыть"></button><div id="workBody"></div></dialog>
+<dialog id="ask" class="panel" aria-label="Заявка на замер"><button type="button" class="x round" data-i="close" aria-label="Закрыть"></button>
+  <form id="askForm" class="in"><h3>Вызвать на замер</h3><p>Перезвоним и&nbsp;договоримся о&nbsp;времени.</p>
+    <p class="note" id="sumLine" hidden></p>
+    <label>Имя<input id="askName" name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Телефон<input id="askPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7" maxlength="24" required></label>
+    <label>Что нужно сделать<select id="what" name="work"></select></label>
+    <label class="hp" aria-hidden="true">Сайт<input name="site" tabindex="-1" autocomplete="off"></label>
+    <p class="err" id="askErr" role="alert"></p>
+    <button class="btn" data-go>Отправить заявку</button>
+    <small>Нажимая кнопку, вы&nbsp;соглашаетесь на&nbsp;обработку имени и&nbsp;телефона для&nbsp;обратного звонка.</small></form>
+  <div class="in done" id="askDone" tabindex="-1" hidden data-i="work"><h3>Заявка у&nbsp;нас</h3><p>Перезвоним в&nbsp;рабочее время и&nbsp;договоримся о&nbsp;замере.</p></div>
+</dialog>
+
+<dialog id="viewer" class="photos" aria-label="Фотографии объекта">
+  <div class="shot"><div class="strip" tabindex="0"></div><button type="button" class="nav prev round" aria-label="Предыдущее фото" data-i="arrow"></button><button type="button" class="nav next round" aria-label="Следующее фото" data-i="arrow"></button><span class="name"></span></div>
+  <div class="side"><button type="button" class="x round" aria-label="Закрыть" data-i="close"></button><div class="info"></div><div class="th"></div></div>
+</dialog>
+<script src="common.js"></script>
+<script src="film.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

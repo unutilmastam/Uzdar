@@ -24,3 +24,7 @@ ADMIN_PASSWORD='свой пароль от 12 символов' node server.js
 Хостинг должен запускать Node.js и хранить папку `data/` между перезапусками. Обычный хостинг только для файлов не подойдёт: панель на нём не сохранит изменения.
 
 Проверка: `npm test`.
+
+## Designs
+
+Three designs share the same content and scripts and are switched in the panel («Главный экран»): `index.html` (wine), `dark.html` (black and yellow), `red.html` (black and red). `red.css` loads after `dark.css`, which loads after `style.css`.
