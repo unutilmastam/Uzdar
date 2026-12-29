@@ -92,7 +92,7 @@ $('chips').addEventListener('click', e => {
   let o, at = 0;
   const go = i => {
     at = (i + o.photos.length) % o.photos.length;
-    const im = dlg.querySelector('.big img');
+    const im = dlg.querySelector('.shot img');
     im.src = IMG + o.photos[at][0]; im.alt = o.photos[at][1];
     if (!still) im.animate([{ opacity: .2, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' });
     dlg.querySelector('.name').textContent = `${o.photos[at][1]}, ${at + 1} из ${o.photos.length}`;
@@ -201,7 +201,8 @@ const film = (id, dir, total, stages) => {
   const small = innerWidth < 820, frames = [];
   let cur = 0, drawn = -1, stage = -1, started = false;
   list.innerHTML = stages.map(s => `<li><button type="button">${s[1]}</button></li>`).join('');
-  const span = () => root.offsetHeight - innerHeight;
+  const top = () => document.querySelector('header').offsetHeight; // the film sticks under the header
+  const span = () => root.offsetHeight - innerHeight + top();
   const show = i => {
     let k = i;
     for (let d = 0; d < total && !frames[k]; d++) k = frames[i - d] ? i - d : i + d; // nearest loaded frame
@@ -226,7 +227,7 @@ const film = (id, dir, total, stages) => {
   const loop = () => {
     const r = root.getBoundingClientRect();
     if (r.bottom > -200 && r.top < innerHeight + 200) {
-      const t = Math.min(1, Math.max(0, -r.top / span()));
+      const t = Math.min(1, Math.max(0, (top() - r.top) / span()));
       const goal = Math.min(1, t / .94) * (total - 1); // hold the finished room at the end
       cur += (goal - cur) * (still ? 1 : .16);
       if (Math.abs(goal - cur) < .02) cur = goal;
@@ -248,7 +249,7 @@ const film = (id, dir, total, stages) => {
     const b = e.target.closest('button');
     if (!b) return;
     const i = [...list.children].indexOf(b.parentNode), next = stages[i + 1] ? stages[i + 1][0] : 1.06;
-    scrollTo({ top: root.offsetTop + (stages[i][0] + (next - stages[i][0]) * .75) * .94 * span(), behavior: 'smooth' });
+    scrollTo({ top: root.offsetTop - top() + (stages[i][0] + (next - stages[i][0]) * .75) * .94 * span(), behavior: 'smooth' });
   });
   new IntersectionObserver((es, o) => { if (!started && es.some(x => x.isIntersecting)) { started = true; o.disconnect(); loadAll(); } }, { rootMargin: '150%' }).observe(root);
   loop();
