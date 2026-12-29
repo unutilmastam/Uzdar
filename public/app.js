@@ -43,7 +43,7 @@
     S.times && base.weeks && ['time', 'Сколько ждать?', `Квартира ${C.calc.start} м² занимает ${weeksText(base.weeks)}.`, 'etapy', 'Этапы и сроки'],
     ['look', 'Можно посмотреть работы?', 'Фото, площадь, срок и список работ по каждому объекту.', 'obekty', 'Готовые объекты'],
   ].filter(q => q && has(q[3]));
-  $('quick').innerHTML = quick.map(([i, q, a, id, l]) => `<a href="#${id}">${ico(i)}<b>${q}</b><span>${tie(esc(a))}</span><u>${l}</u></a>`).join('');
+  if ($('quick')) $('quick').innerHTML = quick.map(([i, q, a, id, l]) => `<a href="#${id}">${ico(i)}<b>${q}</b><span>${tie(esc(a))}</span><u>${l}</u></a>`).join('');
 
   // ---- services
   const card = w => `<li><button type="button" class="open" data-w="${esc(w.id)}" aria-label="Подробнее: ${esc(w.name)}"></button><figure class="rv"><img src="${esc(w.photo)}" alt="${esc(w.name)}" style="object-position:${esc(w.pos)}" loading="lazy"></figure><div class="t"><h3>${ico(w.icon)}${tie(esc(w.name))}</h3>${priced(w) ? `<span>${price(w)}</span>` : ''}</div><p>${tie(esc(w.text))}</p></li>`;
@@ -65,6 +65,24 @@
     $('fin').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     if ([...$('view').children].some(i => i.dataset.w === b.dataset.w)) [...$('view').children].forEach(i => i.classList.toggle('on', i.dataset.w === b.dataset.w));
   });
+
+  // ---- dark design: first screen, numbers, about
+  const H = C.home;
+  if ($('stats')) {
+    document.querySelectorAll('[data-m]').forEach(e => { const v = e.dataset.m.split('.').reduce((o, k) => o?.[k], H); e.textContent = tie(v); if (!v && e.closest('.badge')) e.closest('.badge').remove(); });
+    $('aboutPic').src = H.about.photo || 'assets/img/living_b.jpg';
+    const st = H.stats.filter(x => x.num);
+    $('stats').innerHTML = st.map(x => `<li>${ico(x.icon)}<div><b>${esc(x.num)}</b><span>${tie(esc(x.text))}</span></div></li>`).join('');
+    $('stats').hidden = !st.length;
+    $('perks').innerHTML = H.perks.filter(x => x.text).map(x => `<li>${ico(x.icon)}<span>${tie(esc(x.text))}</span></li>`).join('');
+    // points on the photo of the finished room; [work, left %, top %]
+    const pts = [['ceiling', 31, 9], ['electro', 47, 26], ['paint', 19, 31], ['door', 88.5, 50], ['wallpaper', 80, 30], ['laminate', 72, 88], ['heat', 47, 91]].map(([id, x, y]) => [works.find(w => w.id === id), x, y]).filter(x => x[0]);
+    $('dots').innerHTML = pts.map(([w, x, y], i) => `<button type="button" data-w="${esc(w.id)}" style="left:${x}%;top:${y}%;--d:${i * .35}s" class="${x > 62 ? 'lt' : ''}" aria-label="${esc(w.name)}"><i></i><span>${ico(w.icon)}<b>${esc(w.name)}</b>${priced(w) ? `<em>${price(w)}</em>` : ''}</span></button>`).join('');
+    const rm = document.querySelector('.room'); rm.scrollLeft = (rm.scrollWidth - rm.clientWidth) * .55;
+    const rv = on(C.reviews || []);
+    if (!rv.length) { $('otzyvy').remove(); document.querySelectorAll('a[href="#otzyvy"]').forEach(a => a.remove()); }
+    else $('reviews').innerHTML = rv.map(r => `<li><p>${tie(esc(r.text))}</p><b>${esc(r.name)}</b><span>${esc(r.object)}</span></li>`).join('');
+  }
 
   // ---- windows: one closing behaviour for all of them
   const shut = (d, then = () => {}) => { if (calm || !d.open) { d.close(); return then(); } d.classList.add('bye'); setTimeout(() => { d.classList.remove('bye'); d.close(); then(); }, 240); };
@@ -215,9 +233,17 @@
   $('menuBtn').addEventListener('click', () => $('menu').showModal());
   $('menu').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; $('menu').close(); if (a.hash) { e.preventDefault(); document.activeElement?.blur(); document.querySelector(a.hash)?.scrollIntoView(); } });
 
+  const tabs = [...document.querySelectorAll('header nav a, .tabs a')];
+  if ($('stats')) { // dark design marks the section you are in
+    const ids = [...new Set(tabs.map(a => a.hash))].map(h => document.querySelector(h)).filter(Boolean).sort((a, b) => a.offsetTop - b.offsetTop);
+    let now = '';
+    const here = () => { const cur = '#' + (ids.filter(x => x.getBoundingClientRect().top < innerHeight * .4).pop() || ids[0]).id; if (cur !== now) { now = cur; tabs.forEach(a => a.classList.toggle('here', a.hash === cur)); } };
+    addEventListener('scroll', here, { passive: true }); here();
+  }
+
   // ---- films
   hero();
-  if (has('build')) film('build', 'build', 150, [
+  const BUILD = [
     [0, 'Голый бетон', 'Приезжаем, замеряем, проверяем стены и пол лазером.'],
     [.035, 'Электрика', 'Кабель в гофре, подрозетники, выводы под свет.'],
     [.13, 'Сантехника', 'Горячая и холодная вода, коллекторный шкаф.'],
@@ -230,7 +256,9 @@
     [.67, 'Натяжной потолок', 'Закрываем коммуникации, ставим точечный свет.'],
     [.742, 'Двери и панели', 'Ставим двери, реечную стену и стеллаж.'],
     [.815, 'Готово', 'Можно заносить мебель и включать свет.'],
-  ]);
+  ];
+  if (has('build')) film('build', 'build', 150, BUILD);
+  if ($('clip') && !S.film) $('playBtn').remove(); else if ($('clip')) { const play = clip($('clip'), 'build', 150, BUILD); $('playBtn').addEventListener('click', play); }
   if (has('bath')) film('bath', 'bath', 70, [
     [0, 'Гидроизоляция', 'Закрываем стены и пол от воды.'],
     [.09, 'Плитка', 'Кладём по одной, держим ровный шов.'],

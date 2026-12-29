@@ -40,11 +40,13 @@ const signed = req => { const t = token(req); return !!t && sessions[sha(t)] > D
 const cookie = (v, age) => `sid=${v}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${env.SECURE ? '; Secure' : ''}`;
 const ip = req => env.TRUST_PROXY ? String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress : req.socket.remoteAddress;
 
-const content = () => read('content.json', null) || JSON.parse(fs.readFileSync(path.join(PUB, 'content.default.json'), 'utf8'));
-const LISTS = ['cats', 'works', 'objects', 'steps', 'faq'];
-const valid = c => c && typeof c === 'object' && ['site', 'show', 'calc'].every(k => c[k] && typeof c[k] === 'object') && LISTS.every(k => Array.isArray(c[k]) && c[k].length <= 500);
+const base = () => JSON.parse(fs.readFileSync(path.join(PUB, 'content.default.json'), 'utf8'));
+// older saved data gets the parts added since
+const content = () => { const d = base(), c = read('content.json', null); return c ? { ...d, ...c, heads: { ...d.heads, ...c.heads }, show: { ...d.show, ...c.show } } : d; };
+const LISTS = ['cats', 'works', 'objects', 'steps', 'faq', 'reviews'];
+const valid = c => c && typeof c === 'object' && ['site', 'show', 'calc', 'home'].every(k => c[k] && typeof c[k] === 'object') && LISTS.every(k => Array.isArray(c[k]) && c[k].length <= 500);
 const safeSrc = s => typeof s === 'string' && (s === '' || /^(assets\/img|uploads)\/[\w.-]+$/.test(s));
-const photos = c => [...c.works.map(w => w.photo), ...c.steps.map(s => s.photo), ...(c.compare ? [c.compare.before, c.compare.after] : []), ...c.objects.flatMap(o => o.photos.map(p => p.src))];
+const photos = c => [...c.works.map(w => w.photo), ...c.steps.map(s => s.photo), ...(c.compare ? [c.compare.before, c.compare.after] : []), ...(c.home.about ? [c.home.about.photo] : []), ...c.objects.flatMap(o => o.photos.map(p => p.src))];
 const kind = b => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'jpg' : b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP' ? 'webp' : b.toString('latin1', 1, 4) === 'PNG' ? 'png' : null;
 
 const notify = l => {
@@ -116,7 +118,7 @@ const closed = {
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const serve = (req, res, url) => {
   let p; try { p = decodeURIComponent(url); } catch { throw fail(400, 'Неверный адрес'); }
-  if (p === '/') p = '/index.html';
+  if (p === '/') p = content().theme === 'dark' ? '/dark.html' : '/index.html';
   if (p === '/admin') { res.writeHead(302, { Location: '/admin.html' }); return res.end(); }
   const up = p.startsWith('/uploads/'), root = up ? UP : PUB, f = path.join(root, up ? p.slice(9) : p);
   if (p.includes('\0') || !f.startsWith(root + path.sep)) throw fail(404, 'Не найдено');

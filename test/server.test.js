@@ -32,6 +32,13 @@ test('login, save, conflict', async () => {
   c.version = 2; c.works[0].photo = 'javascript:alert(1)';
   assert.equal((await call('PUT', '/api/content', c, cookie)).status, 400);
 });
+test('design is chosen in the panel', async () => {
+  const c = await (await fetch(base + '/api/content')).json();
+  for (const [t, mark] of [['light', 'class="gate"'], ['dark', 'dark.css']]) {
+    c.theme = t; const r = await (await call('PUT', '/api/content', c, cookie)).json(); c.version = r.version;
+    assert.ok((await (await fetch(base + '/')).text()).includes(mark), t);
+  }
+});
 test('uploads accept photos only', async () => {
   const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
   const { src } = await (await call('POST', '/api/upload', jpg, cookie)).json();
