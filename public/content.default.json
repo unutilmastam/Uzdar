@@ -1,0 +1,532 @@
+{
+ "version": 1,
+ "site": {
+  "name": "Ровно",
+  "phone": "+7 (000) 555-01-47",
+  "telegram": "",
+  "max": "",
+  "hours": "Ежедневно с 9:00 до 20:00",
+  "title": "Внутренний ремонт под ключ",
+  "lead": "Квартиры, дома, коттеджи и офисы. От штукатурки станцией и сухой стяжки до потолков и дверей.",
+  "note": "Макет. Название, телефон, цены, сроки и объекты приведены для примера."
+ },
+ "show": {
+  "prices": true,
+  "times": true,
+  "calc": true,
+  "film": true,
+  "bath": true,
+  "objects": true,
+  "steps": true,
+  "faq": true,
+  "form": true,
+  "compare": true
+ },
+ "calc": {
+  "min": 20,
+  "max": 250,
+  "start": 60,
+  "days": 6,
+  "note": "Точную сумму назовём после замера: проверим стены лазером и посчитаем точки электрики и воды."
+ },
+ "cats": [
+  {
+   "id": "rough",
+   "name": "Черновые работы",
+   "on": true
+  },
+  {
+   "id": "eng",
+   "name": "Инженерия",
+   "on": true
+  },
+  {
+   "id": "walls",
+   "name": "Стены и плитка",
+   "on": true
+  },
+  {
+   "id": "floors",
+   "name": "Полы",
+   "on": true
+  },
+  {
+   "id": "ceil",
+   "name": "Потолки и двери",
+   "on": true
+  }
+ ],
+ "works": [
+  {
+   "id": "plaster",
+   "cat": "rough",
+   "name": "Механизированная штукатурка",
+   "icon": "plaster",
+   "photo": "assets/img/plaster.jpg",
+   "pos": "65% 50%",
+   "price": 650,
+   "unit": "м² стен",
+   "factor": 2.7,
+   "speed": 15,
+   "text": "Станция подаёт раствор под давлением, стены выводим по маякам. Слой получается ровным и однородным.",
+   "card": true,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "screed",
+   "cat": "rough",
+   "name": "Сухая стяжка",
+   "icon": "screed",
+   "photo": "assets/img/screed.jpg",
+   "pos": "60% 50%",
+   "price": 950,
+   "unit": "м² пола",
+   "factor": 1,
+   "speed": 30,
+   "text": "Керамзитовая засыпка и гипсоволокнистые листы. Без воды и долгой сушки.",
+   "card": true,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "plumb",
+   "cat": "eng",
+   "name": "Сантехника",
+   "icon": "plumb",
+   "photo": "assets/img/plumb.jpg",
+   "pos": "50% 50%",
+   "price": 1700,
+   "unit": "м² пола",
+   "factor": 1,
+   "speed": 6,
+   "text": "Трубы, коллекторы, установка ванны, раковин и смесителей.",
+   "card": true,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "electro",
+   "cat": "eng",
+   "name": "Электрика",
+   "icon": "electro",
+   "photo": "assets/img/electro.jpg",
+   "pos": "20% 40%",
+   "price": 1900,
+   "unit": "м² пола",
+   "factor": 1,
+   "speed": 5,
+   "text": "Проводка, розетки, освещение и сборка щита с подписанными автоматами.",
+   "card": true,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "heat",
+   "cat": "eng",
+   "name": "Тёплый пол",
+   "icon": "heat",
+   "photo": "assets/img/heat.jpg",
+   "pos": "50% 100%",
+   "price": 900,
+   "unit": "м²",
+   "factor": 0.5,
+   "speed": 30,
+   "text": "Раскладываем контуры, проверяем под нагрузкой и только потом закрываем пол.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "putty",
+   "cat": "walls",
+   "name": "Шпаклёвка",
+   "icon": "putty",
+   "photo": "assets/img/putty.jpg",
+   "pos": "60% 40%",
+   "price": 450,
+   "unit": "м² стен",
+   "factor": 2.7,
+   "speed": 6,
+   "text": "Убираем поры и риски, готовим стены под краску или обои.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "paint",
+   "cat": "walls",
+   "name": "Покраска",
+   "icon": "paint",
+   "photo": "assets/img/paint.jpg",
+   "pos": "45% 40%",
+   "price": 400,
+   "unit": "м² стен",
+   "factor": 1.35,
+   "speed": 8,
+   "text": "Красим стены и потолки в два слоя, линии стыков держим ровными.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "wallpaper",
+   "cat": "walls",
+   "name": "Обои",
+   "icon": "wallpaper",
+   "photo": "assets/img/wallpaper.jpg",
+   "pos": "100% 40%",
+   "price": 400,
+   "unit": "м² стен",
+   "factor": 1.35,
+   "speed": 8,
+   "text": "Клеим любые обои, подгоняем рисунок и прячем стыки.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "tile",
+   "cat": "walls",
+   "name": "Плитка",
+   "icon": "tile",
+   "photo": "assets/img/tile.jpg",
+   "pos": "50% 50%",
+   "price": 2400,
+   "unit": "м²",
+   "factor": 0.4,
+   "speed": 4,
+   "text": "Кладём на стены и пол, держим ровный шов, режем углы под 45 градусов.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "laminate",
+   "cat": "floors",
+   "name": "Ламинат",
+   "icon": "laminate",
+   "photo": "assets/img/laminate.jpg",
+   "pos": "50% 70%",
+   "price": 550,
+   "unit": "м²",
+   "factor": 0.8,
+   "speed": 20,
+   "text": "Укладываем на подложку, подрезаем двери, ставим плинтус.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "vinyl",
+   "cat": "floors",
+   "name": "Кварцвинил",
+   "icon": "vinyl",
+   "photo": "assets/img/kitchen.jpg",
+   "pos": "60% 100%",
+   "price": 550,
+   "unit": "м²",
+   "factor": 0,
+   "speed": 20,
+   "text": "Для кухонь и коридоров: пол, которому не страшна вода.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": false,
+   "checked": true
+  },
+  {
+   "id": "ceiling",
+   "cat": "ceil",
+   "name": "Натяжные потолки",
+   "icon": "ceiling",
+   "photo": "assets/img/ceiling.jpg",
+   "pos": "50% 0%",
+   "price": 900,
+   "unit": "м²",
+   "factor": 1,
+   "speed": 30,
+   "text": "Закрываем коммуникации, ставим точечный свет и карнизы.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  },
+  {
+   "id": "door",
+   "cat": "ceil",
+   "name": "Установка дверей",
+   "icon": "door",
+   "photo": "assets/img/door.jpg",
+   "pos": "100% 50%",
+   "price": 6000,
+   "unit": "шт.",
+   "factor": 0.0667,
+   "speed": 30,
+   "text": "Ставим коробку, полотно, наличники и фурнитуру.",
+   "card": false,
+   "on": true,
+   "priceOn": true,
+   "timeOn": true,
+   "calcOn": true,
+   "checked": true
+  }
+ ],
+ "objects": [
+  {
+   "id": "o1",
+   "type": "Квартиры",
+   "title": "Квартира с гостиной 40 м²",
+   "area": "86 м²",
+   "time": "4 месяца",
+   "scope": "Под ключ",
+   "text": "Приняли в бетоне. Сделали стены, полы, всю инженерию, реечную панель с подсветкой и встроенный стеллаж.",
+   "photos": [
+    {
+     "src": "assets/img/living_b.jpg",
+     "cap": "Гостиная"
+    },
+    {
+     "src": "assets/img/final.jpg",
+     "cap": "Общий вид"
+    },
+    {
+     "src": "assets/img/laminate.jpg",
+     "cap": "Укладка ламината"
+    },
+    {
+     "src": "assets/img/plast2.jpg",
+     "cap": "Штукатурка"
+    },
+    {
+     "src": "assets/img/empty.jpg",
+     "cap": "До ремонта"
+    }
+   ],
+   "on": true
+  },
+  {
+   "id": "o2",
+   "type": "Офисы",
+   "title": "Переговорная в офисе",
+   "area": "48 м²",
+   "time": "6 недель",
+   "scope": "Под ключ",
+   "text": "Электрика под технику, реечная стена, линейный свет, покраска и пол.",
+   "photos": [
+    {
+     "src": "assets/img/office.jpg",
+     "cap": "Переговорная"
+    },
+    {
+     "src": "assets/img/electro.jpg",
+     "cap": "Электрический щит"
+    }
+   ],
+   "on": true
+  },
+  {
+   "id": "o3",
+   "type": "Дома и коттеджи",
+   "title": "Дом с двусветной гостиной",
+   "area": "180 м²",
+   "time": "7 месяцев",
+   "scope": "Под ключ",
+   "text": "Все внутренние работы на двух этажах: штукатурка, тёплый пол, отделка.",
+   "photos": [
+    {
+     "src": "assets/img/house_b.jpg",
+     "cap": "Дом вечером"
+    },
+    {
+     "src": "assets/img/bathroom.jpg",
+     "cap": "Ванная"
+    },
+    {
+     "src": "assets/img/tile.jpg",
+     "cap": "Укладка плитки"
+    }
+   ],
+   "on": true
+  },
+  {
+   "id": "o4",
+   "type": "Квартиры",
+   "title": "Кухня с каменным островом",
+   "area": "24 м²",
+   "time": "7 недель",
+   "scope": "Под ключ",
+   "text": "Перенесли розетки и воду к острову, выровняли пол и стены.",
+   "photos": [
+    {
+     "src": "assets/img/kitchen.jpg",
+     "cap": "Кухня"
+    },
+    {
+     "src": "assets/img/plumb.jpg",
+     "cap": "Коллектор"
+    },
+    {
+     "src": "assets/img/screed.jpg",
+     "cap": "Сухая стяжка"
+    }
+   ],
+   "on": true
+  },
+  {
+   "id": "o5",
+   "type": "Дома и коттеджи",
+   "title": "Коттедж для семьи",
+   "area": "150 м²",
+   "time": "6 месяцев",
+   "scope": "Под ключ",
+   "text": "Приняли пустую коробку, сдали дом с готовой отделкой и светом.",
+   "photos": [
+    {
+     "src": "assets/img/house.jpg",
+     "cap": "Коттедж"
+    },
+    {
+     "src": "assets/img/plaster.jpg",
+     "cap": "Штукатурка станцией"
+    }
+   ],
+   "on": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "s0",
+   "time": "1–3 дня",
+   "title": "Замер и смета",
+   "text": "Проверяем стены и пол лазером, согласуем план и цену.",
+   "photo": "assets/img/empty.jpg",
+   "on": true
+  },
+  {
+   "id": "s1",
+   "time": "2–3 недели",
+   "title": "Электрика и вода",
+   "text": "Прокладываем кабель и трубы, собираем щит и коллектор.",
+   "photo": "assets/img/wires.jpg",
+   "on": true
+  },
+  {
+   "id": "s2",
+   "time": "2–3 недели",
+   "title": "Штукатурка и стяжка",
+   "text": "Выводим стены станцией, выравниваем пол и углы.",
+   "photo": "assets/img/putty.jpg",
+   "on": true
+  },
+  {
+   "id": "s3",
+   "time": "5–8 недель",
+   "title": "Чистовая отделка",
+   "text": "Плитка, полы, покраска, двери и свет. Убираем и сдаём.",
+   "photo": "assets/img/final.jpg",
+   "on": true
+  }
+ ],
+ "faq": [
+  {
+   "id": "q0",
+   "q": "Можно заказать только штукатурку или только стяжку?",
+   "a": "Да. Каждую работу можно заказать отдельно. Приедем на замер, посчитаем объём и назовём дату, когда бригада и станция свободны.",
+   "on": true
+  },
+  {
+   "id": "q1",
+   "q": "Чем машинная штукатурка лучше ручной?",
+   "a": "Станция замешивает раствор одинаково на весь объём и подаёт его сразу на стену. Работа идёт быстрее, а слой получается однородным. Под обои и покраску остаётся финишная шпаклёвка.",
+   "on": true
+  },
+  {
+   "id": "q2",
+   "q": "Когда можно ходить по сухой стяжке?",
+   "a": "В ней нет мокрого раствора, поэтому ждать высыхания не нужно. После укладки и скрепления листов можно переходить к напольному покрытию.",
+   "on": true
+  },
+  {
+   "id": "q3",
+   "q": "Кто покупает материалы?",
+   "a": "Как вам удобнее: купим и привезём сами с чеками или дадим точный список, если хотите закупать самостоятельно.",
+   "on": true
+  },
+  {
+   "id": "q4",
+   "q": "Можно приехать и посмотреть вашу работу вживую?",
+   "a": "Да, договоримся о показе на объекте, который сейчас в работе. Там видно стены, стяжку и разводку до чистовой отделки.",
+   "on": true
+  },
+  {
+   "id": "q5",
+   "q": "Как проходит оплата?",
+   "a": "По этапам, после приёмки. Состав работ, цены и сроки заранее записываем в договор и смету.",
+   "on": true
+  }
+ ],
+ "compare": {
+  "before": "assets/img/empty.jpg",
+  "after": "assets/img/final.jpg"
+ },
+ "heads": {
+  "services": {
+   "h": "Всё, что делаем внутри",
+   "p": "Берёмся за любую работу отдельно. Если заказать несколько, бригады выходят друг за другом и объект не простаивает."
+  },
+  "objects": {
+   "h": "Объекты, которые мы сдали",
+   "p": "Выберите похожий на свой и посмотрите, что входило в работу и сколько она заняла."
+  },
+  "steps": {
+   "h": "Одна комната по этапам",
+   "p": "После каждого этапа вы принимаете работу и только потом оплачиваете её."
+  },
+  "calc": {
+   "h": "Посчитайте свой ремонт",
+   "p": "Укажите площадь и отметьте нужные работы. Цены указаны за работу, без материалов."
+  },
+  "faq": {
+   "h": "О чём спрашивают по телефону",
+   "p": "Не нашли свой вопрос? Напишите, ответим в рабочее время."
+  },
+  "contact": {
+   "h": "Приедем, измерим, посчитаем",
+   "p": "Оставьте телефон. Перезвоним, уточним адрес и договоримся о времени замера."
+  }
+ }
+}

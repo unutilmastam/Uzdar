@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ровно. Внутренний ремонт под ключ</title>
+<meta name="claude:search" content="Design mock-up of a Russian-language website for an interior renovation company, with an admin panel for prices, works, projects and requests. An evening living room follows the pointer; scrolling assembles a room and a bathroom in 3D. Cost calculator, photo viewer, request form. Deep wine, white and vermilion.">
+<meta name="description" content="Внутренний ремонт квартир, домов, коттеджей и офисов: штукатурка станцией, сухая стяжка, сантехника, электрика, плитка, полы, потолки и двери. Цены и расчёт стоимости.">
+<link rel="preload" href="assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="gate" aria-hidden="true"><i></i><i></i></div>
+<div class="tag" id="tag" aria-hidden="true">Открыть</div>
+<header>
+  <a class="logo" href="#hero"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#fff" d="M0 0h34v14H0z"/><path fill="#ff5a36" d="M0 18h34v16H0z"/></svg><span data-t="name">Ровно</span></a>
+  <nav aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#obekty">Объекты</a><a href="#etapy">Этапы</a><a href="#ceny">Цены</a><a href="#voprosy">Вопросы</a></nav>
+  <a class="tel" data-tel data-i="phone" href="#zayavka"><span></span></a>
+  <button type="button" class="btn" data-ask data-go>Вызвать на замер</button>
+  <button type="button" class="round" id="menuBtn" data-i="menu" aria-label="Открыть меню"></button>
+</header>
+
+<main>
+<section id="hero">
+  <canvas aria-hidden="true"></canvas><img class="off" src="assets/img/evening-off.jpg" alt="">
+  <div class="txt">
+    <h1 data-t="title">Внутренний ремонт под ключ</h1>
+    <div><p data-t="lead">Квартиры, дома, коттеджи и офисы. От штукатурки станцией и сухой стяжки до потолков и дверей.</p>
+    <div class="acts"><a class="btn" data-go href="#ceny">Рассчитать стоимость</a><a class="btn glass" href="#obekty">Смотреть объекты</a></div></div>
+  </div>
+  <button type="button" class="glass" id="light" aria-pressed="true" data-i="bulb"><span>Выключить свет</span></button>
+</section>
+
+<section class="w quick" id="quick" aria-label="Коротко о главном"></section>
+
+<section class="film" id="build" aria-label="Как собирается ремонт"><div class="pin">
+  <canvas role="img" aria-label="Пустая комната шаг за шагом превращается в готовую гостиную"></canvas>
+  <div class="cap"><h2></h2><p></p></div><ol class="list"></ol><div class="line"><i></i></div>
+</div></section>
+
+<section class="w sec" id="uslugi">
+  <div class="head"><h2 data-h="services.h">Всё, что делаем внутри</h2><p data-h="services.p">Берёмся за&nbsp;любую работу отдельно. Если заказать несколько, бригады выходят друг за&nbsp;другом и&nbsp;объект не&nbsp;простаивает.</p></div>
+  <ul class="serv" id="serv"></ul>
+  <div class="chips" id="cats" role="group" aria-label="Разделы работ"></div>
+  <div class="fin"><div class="view" id="view"></div><ul id="fin"></ul></div>
+</section>
+
+<section id="sravnenie">
+  <div class="ba" id="ba">
+    <img id="after" src="assets/img/final.jpg" alt="Готовая гостиная после ремонта" loading="lazy">
+    <img class="raw" id="before" src="assets/img/empty.jpg" alt="Та же комната до ремонта: голые блоки и бетон" loading="lazy">
+    <i></i><h2>До и&nbsp;после</h2><span>Бетон и&nbsp;блоки</span><span>Готовая гостиная</span>
+    <input id="bar" type="range" min="2" max="98" value="48" aria-label="Сравнить комнату до и после ремонта">
+  </div>
+</section>
+
+<section class="w sec objs" id="obekty">
+  <div class="head"><h2 data-h="objects.h">Объекты, которые мы сдали</h2><p data-h="objects.p">Выберите похожий на&nbsp;свой и&nbsp;посмотрите, что входило в&nbsp;работу и&nbsp;сколько она заняла.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Тип объекта"></div>
+  <ul class="obj" id="obj"></ul>
+</section>
+
+<section class="film short" id="bath" aria-label="Как собирается ванная"><div class="pin">
+  <canvas role="img" aria-label="Плитка по одной ложится на стену, затем появляются ванна, тумба и зеркало"></canvas>
+  <div class="cap"><h2></h2><p></p></div><ol class="list"></ol><div class="line"><i></i></div>
+</div></section>
+
+<section class="sec" id="etapy">
+  <div class="w head"><h2 data-h="steps.h">Одна комната по этапам</h2><p data-h="steps.p">После каждого этапа вы&nbsp;принимаете работу и&nbsp;только потом оплачиваете&nbsp;её.</p></div>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section class="w sec calc" id="ceny">
+  <div class="head"><h2 data-h="calc.h">Посчитайте свой ремонт</h2><p data-h="calc.p">Укажите площадь и&nbsp;отметьте нужные работы. Цены указаны за&nbsp;работу, без&nbsp;материалов.</p></div>
+  <div class="cg">
+    <div>
+      <div class="ar"><label for="area">Площадь по&nbsp;полу</label><output class="num" id="areaOut" for="area"></output></div>
+      <input class="r" id="area" type="range" min="20" max="250" step="5" value="60">
+      <div id="rows"></div>
+    </div>
+    <div class="sum">
+      <h3>Примерная стоимость</h3>
+      <div class="num" id="total" aria-live="polite"></div>
+      <div class="split" id="split" aria-hidden="true"></div>
+      <dl><div><dt>За 1&nbsp;м² пола</dt><dd id="per"></dd></div><div id="termRow"><dt>Срок работ</dt><dd id="term"></dd></div><div><dt>Выбрано работ</dt><dd id="num"></dd></div></dl>
+      <p id="calcNote"></p>
+      <button type="button" class="btn" data-ask="calc" data-go>Отправить расчёт мастеру</button>
+    </div>
+  </div>
+</section>
+
+<section class="w sec faq" id="voprosy">
+  <aside><h2 data-h="faq.h">О чём спрашивают по телефону</h2><p data-h="faq.p">Не нашли свой вопрос? Напишите, ответим в&nbsp;рабочее время.</p><button type="button" class="btn dark" data-ask data-i="chat">Задать вопрос</button></aside>
+  <div id="faq"></div>
+</section>
+
+<section class="con" id="zayavka">
+  <img src="assets/img/evening.jpg" alt="" loading="lazy">
+  <div class="w"><h2 data-h="contact.h">Приедем, измерим, посчитаем</h2><p data-h="contact.p">Оставьте телефон. Перезвоним, уточним адрес и&nbsp;договоримся о&nbsp;времени замера.</p>
+  <button type="button" class="btn" data-ask data-go>Вызвать на замер</button>
+  <div class="ways" id="ways"></div></div>
+</section>
+</main>
+
+<footer class="w"><b data-t="name">Ровно</b><p><span data-t="hours"></span><span data-t="note"></span></p></footer>
+<div class="bar"><a class="btn ghost" data-tel data-i="phone" href="#zayavka">Позвонить</a><button type="button" class="btn" data-ask>Вызвать на замер</button></div>
+
+<dialog id="menu" class="full" aria-label="Меню"><button type="button" class="x round" data-i="close" aria-label="Закрыть"></button>
+  <nav><a href="#uslugi">Услуги</a><a href="#obekty">Объекты</a><a href="#etapy">Этапы</a><a href="#ceny">Цены</a><a href="#voprosy">Вопросы</a><a href="#zayavka">Контакты</a></nav>
+  <a class="tel" data-tel data-i="phone" href="#zayavka"><span></span></a></dialog>
+
+<dialog id="work" class="panel" aria-label="О работе"><button type="button" class="x round" data-i="close" aria-label="Закрыть"></button><div id="workBody"></div></dialog>
+
+<dialog id="ask" class="panel" aria-label="Заявка на замер"><button type="button" class="x round" data-i="close" aria-label="Закрыть"></button>
+  <form id="askForm" class="in"><h3>Вызвать на замер</h3><p>Перезвоним и&nbsp;договоримся о&nbsp;времени.</p>
+    <p class="note" id="sumLine" hidden></p>
+    <label>Имя<input id="askName" name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Телефон<input id="askPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7" maxlength="24" required></label>
+    <label>Что нужно сделать<select id="what" name="work"></select></label>
+    <label class="hp" aria-hidden="true">Сайт<input name="site" tabindex="-1" autocomplete="off"></label>
+    <p class="err" id="askErr" role="alert"></p>
+    <button class="btn" data-go>Отправить заявку</button>
+    <small>Нажимая кнопку, вы&nbsp;соглашаетесь на&nbsp;обработку имени и&nbsp;телефона для&nbsp;обратного звонка.</small></form>
+  <div class="in done" id="askDone" tabindex="-1" hidden data-i="work"><h3>Заявка у&nbsp;нас</h3><p>Перезвоним в&nbsp;рабочее время и&nbsp;договоримся о&nbsp;замере.</p></div>
+</dialog>
+
+<dialog id="viewer" class="photos" aria-label="Фотографии объекта">
+  <div class="shot"><div class="strip" tabindex="0"></div><button type="button" class="nav prev round" aria-label="Предыдущее фото" data-i="arrow"></button><button type="button" class="nav next round" aria-label="Следующее фото" data-i="arrow"></button><span class="name"></span></div>
+  <div class="side"><button type="button" class="x round" aria-label="Закрыть" data-i="close"></button><div class="info"></div><div class="th"></div></div>
+</dialog>
+<script src="common.js"></script>
+<script src="film.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
