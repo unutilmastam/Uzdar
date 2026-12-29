@@ -2,7 +2,7 @@
 /* Frame player. Frames are packed into sheets, two across; only the sheets around
    the current frame stay decoded, so memory stays small on phones too. */
 const phone = innerWidth < 820;
-const size = name => phone ? { dir: 's', w: 854, h: 480, per: 10 } : name === 'hero' || name === 'villa' ? { dir: 'l', w: 1600, h: 900, per: 6 } : { dir: 'l', w: 1280, h: 720, per: 6 };
+const size = name => phone ? { dir: 's', w: 854, h: 480, per: 10 } : ['hero', 'room', 'dusk'].includes(name) ? { dir: 'l', w: 1600, h: 900, per: 6 } : { dir: 'l', w: 1280, h: 720, per: 6 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const player = (canvas, name, total) => {
@@ -86,22 +86,24 @@ const film = (id, name, total, stages) => {
 // hero: the camera follows the pointer; on touch screens it drifts by itself
 const hero = () => {
   const root = $('hero'), cv = root.querySelector('canvas'), N = +cv.dataset.n || 31, p = player(cv, cv.dataset.seq || 'hero', N), sw = $('light'), off = root.querySelector('.off');
+  const p2 = off.matches('canvas') && player(off, off.dataset.seq, N); // the same view with the light off
   const MID = (N - 1) / 2;
   let aim = MID, cur = MID, dark = false;
   root.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = (1 - e.clientX / innerWidth) * (N - 1); });
   sw.addEventListener('click', () => {
-    dark = !dark; sw.setAttribute('aria-pressed', !dark); sw.querySelector('span').textContent = dark ? sw.dataset.b || 'Включить свет' : sw.dataset.a || 'Выключить свет';
+    dark = !dark; root.classList.add('used'); sw.setAttribute('aria-pressed', !dark); sw.querySelector('span').textContent = dark ? sw.dataset.b || 'Включить свет' : sw.dataset.a || 'Выключить свет';
     if (!dark) off.classList.remove('on');
   });
   const loop = now => {
     if (inView(root, 0)) {
       const touch = matchMedia('(hover: none)').matches;
-      const goal = dark || calm ? MID : touch ? MID + MID * .75 * Math.sin(now / 5200) : aim;
-      cur += (goal - cur) * (dark ? .12 : .045);
-      if (dark && Math.abs(cur - MID) < .25) off.classList.add('on');
-      p.draw(Math.max(0, Math.min(N - 1, cur)));
+      const goal = dark && !p2 || calm ? MID : touch ? MID + MID * .75 * Math.sin(now / 5200) : aim;
+      cur += (goal - cur) * (dark && !p2 ? .12 : .045);
+      if (dark && (p2 || Math.abs(cur - MID) < .25)) off.classList.add('on');
+      const f = Math.max(0, Math.min(N - 1, cur));
+      p.draw(f); if (p2) p2.draw(f);
       root.style.setProperty('--sy', Math.min(1, scrollY / innerHeight));
-    } else p.rest();
+    } else { p.rest(); if (p2) p2.rest(); }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

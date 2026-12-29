@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StroyMaster. Ремонт и отделка под ключ</title>
-<meta name="claude:search" content="Design mock-up of a Russian-language website for a renovation company, black with yellow. A 3D villa by a pool follows the pointer and switches between evening and day. Services with prices, clickable points on a finished room, scroll-driven 3D renovation, cost calculator, project gallery, request form and an admin panel.">
+<meta name="claude:search" content="Design mock-up of a Russian-language website for a renovation company, black with yellow. A bright living room follows the pointer; a button turns its lights off and on. Services with prices, clickable points on a finished room, scroll-driven 3D renovation, cost calculator, project gallery, request form and an admin panel.">
 <meta name="description" content="Ремонт и отделка квартир, домов, коттеджей и офисов: штукатурка станцией, сухая стяжка, сантехника, электрика, плитка, полы, потолки и двери. Цены и расчёт стоимости.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="dark.css" id="darkCss">
@@ -21,14 +21,14 @@
 
 <main>
 <section id="hero">
-  <canvas data-seq="villa" data-n="21" aria-hidden="true"></canvas><img class="off" src="assets/img/villa-day.jpg" alt="">
+  <canvas data-seq="room" data-n="21" aria-hidden="true"></canvas><canvas class="off" data-seq="dusk" aria-hidden="true"></canvas>
   <div class="txt">
     <h1><span data-m="title">Ремонт и отделка любой сложности</span> <em data-m="accent">под ключ</em></h1>
     <p data-m="lead"></p>
     <div class="acts"><button type="button" class="btn" data-ask data-go>Получить консультацию</button><button type="button" class="btn glass" id="playBtn"><i data-i="play"></i>Смотреть видео</button></div>
   </div>
   <div class="badge"><i data-i="shield"></i><b data-m="badge"></b></div>
-  <button type="button" class="glass" id="light" aria-pressed="true" data-a="Показать днём" data-b="Показать вечером"><i data-i="sun"></i><span>Показать днём</span></button>
+  <button type="button" class="glass" id="light" aria-pressed="true" data-i="bulb"><span>Выключить свет</span></button>
   <ul class="stats" id="stats"></ul>
 </section>
 
